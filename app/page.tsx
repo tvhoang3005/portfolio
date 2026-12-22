@@ -1,12 +1,24 @@
-import { SectionHeading } from "@/components/ui";
+import { Experience } from "@/components/home/experience";
+import { FeaturedProjects } from "@/components/home/featured-projects";
+import { Hero } from "@/components/home/hero";
+import { Section } from "@/components/home/section";
+import { Skills } from "@/components/home/skills";
+import { about } from "@/content/profile";
 
 export default function HomePage() {
   return (
-    <div className="max-w-text">
-      <SectionHeading level={1}>Portfolio</SectionHeading>
-      <p className="mt-4 text-lead text-muted">
-        Case studies, projects and CV.
-      </p>
+    <div className="flex flex-col gap-16 sm:gap-20">
+      <Hero />
+      <Section title="About">
+        <div className="flex max-w-text flex-col gap-4">
+          {about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Section>
+      <Experience />
+      <FeaturedProjects />
+      <Skills />
     </div>
   );
 }

@@ -3,13 +3,17 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
+import { profile } from "@/content/profile";
 import { siteName } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: siteName,
-  description: "Case studies, projects and CV.",
+  title: {
+    default: `${siteName} – ${profile.role}`,
+    template: `%s – ${siteName}`,
+  },
+  description: profile.summary,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
