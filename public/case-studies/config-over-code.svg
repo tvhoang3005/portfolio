@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" text-anchor="middle">
+  <style>
+    .page { fill: #ffffff }
+    .box { fill: #f6f7f8; stroke: #565c66 }
+    .key { fill: #1d4ed8 }
+    .text { fill: #16181d }
+    .on-key { fill: #ffffff }
+    .arrow { stroke: #565c66; fill: none; stroke-width: 2 }
+    .rule { stroke: #d9dce1 }
+    .title { font-size: 21px; font-weight: 600; text-anchor: start }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #0b0d10 }
+      .box { fill: #15181c; stroke: #a3aab5 }
+      .key { fill: #8ab4ff }
+      .text { fill: #eceef1 }
+      .on-key { fill: #0b0d10 }
+      .arrow { stroke: #a3aab5 }
+      .rule { stroke: #2b3037 }
+    }
+  </style>
+  <rect class="page" width="560" height="400" />
+
+  <text class="text title" x="20" y="44">Before: settings in code</text>
+  <g class="box">
+    <rect x="20" y="70" width="106" height="84" rx="8" />
+    <rect x="158" y="70" width="106" height="84" rx="8" />
+    <rect x="296" y="70" width="106" height="84" rx="8" />
+    <rect x="434" y="70" width="106" height="84" rx="8" />
+  </g>
+  <g class="text">
+    <text x="73" y="106">New</text><text x="73" y="131">partner</text>
+    <text x="211" y="106">Code</text><text x="211" y="131">change</text>
+    <text x="349" y="106">Review,</text><text x="349" y="131">release</text>
+    <text x="487" y="118">Launch</text>
+  </g>
+  <path class="arrow" d="M130 112h22m-7-6 7 6-7 6M268 112h22m-7-6 7 6-7 6M406 112h22m-7-6 7 6-7 6" />
+
+  <path class="rule" d="M20 200h520" />
+
+  <text class="text title" x="20" y="250">After: settings from an API</text>
+  <g class="box">
+    <rect x="20" y="276" width="106" height="84" rx="8" />
+    <rect x="434" y="276" width="106" height="84" rx="8" />
+  </g>
+  <rect class="key" x="158" y="276" width="244" height="84" rx="8" />
+  <g class="text">
+    <text x="73" y="312">New</text><text x="73" y="337">partner</text>
+    <text x="487" y="324">Launch</text>
+  </g>
+  <text class="on-key" x="280" y="324">Add its settings</text>
+  <path class="arrow" d="M130 318h22m-7-6 7 6-7 6M406 318h22m-7-6 7 6-7 6" />
+</svg>

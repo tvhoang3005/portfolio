@@ -1,19 +1,7 @@
 import { Section } from "@/components/home/section";
 import { SectionHeading } from "@/components/ui";
-import { jobs, type Job } from "@/content/profile";
-
-const monthFormat = new Intl.DateTimeFormat("en", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-function Period({ start, end }: Pick<Job, "start" | "end">) {
-  const from = monthFormat.format(new Date(start));
-  const to = end ? monthFormat.format(new Date(end)) : "Present";
-
-  return <p className="text-muted">{`${from} – ${to}`}</p>;
-}
+import { jobs } from "@/content/profile";
+import { formatPeriod } from "@/lib/period";
 
 export function Experience() {
   return (
@@ -24,7 +12,7 @@ export function Experience() {
             key={job.company}
             className="grid gap-x-8 gap-y-2 border-t border-border pt-6 md:grid-cols-4"
           >
-            <Period start={job.start} end={job.end} />
+            <p className="text-muted">{formatPeriod(job)}</p>
             <div className="max-w-text md:col-span-3">
               <SectionHeading level={3}>{job.company}</SectionHeading>
               <p className="text-muted">{job.role}</p>
