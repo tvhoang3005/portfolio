@@ -1,0 +1,83 @@
+---
+title: "Config over code: moving partner consent settings into an API"
+summary: Every new partner needed a code change for its consent settings. I moved them into an API, so partners now launch through configuration.
+role: Senior Frontend Developer
+period:
+  start: 2024-06
+stack: [TypeScript, React, Remix]
+tags: [Architecture, API design]
+---
+
+## Context
+
+I own the Partnerships domain of an Australian online marketplace: the part of the product that works with partner companies.
+
+Working with a partner can involve asking users for consent, and each partner has its own consent settings.
+
+## Problem
+
+Those settings were hard-coded. For a single partner, hard-coding is a reasonable choice: it is quick, and there is nothing to compare it with.
+
+But each new partner needed the same steps again: change the code, review it and wait for a release. Nothing about the product was new. Only the values were different.
+
+That made engineering a bottleneck for work that was not engineering. It also mixed two kinds of change: how consent works, which rarely changes, and what each partner asks for, which changes with every partner.
+
+## Approach
+
+I split those two apart. The code keeps the behaviour. An API returns the values for each partner, so adding a partner means adding data.
+
+<Figure
+  src="/case-studies/config-over-code.svg"
+  alt="Before: a new partner needs a code change, then a review and release, before launch. After: a new partner needs its settings added, and then it launches."
+  width={560}
+  height={400}
+  caption="Launching a partner, before and after"
+/>
+
+### The data shape
+
+The useful question is what differs between partners, because only that needs to be configurable. This made-up example shows the idea, not the real schema:
+
+```ts
+type ConsentSettings = {
+  partner: string;
+  required: boolean;
+  message: string;
+};
+```
+
+Settings like these describe what to ask. Layout and logic stay out, because they would turn configuration into a second programming language.
+
+### How the frontend reads it
+
+The frontend reads the partner's settings from the API instead of its own code. It no longer needs to know a partner's values in advance, so a new partner does not need a new version of the frontend.
+
+### Moving existing partners
+
+Moving only new partners would leave two sources of truth, and every later change would start with the question of where a partner's settings live.
+
+Consent is a bad place for surprises, so the values and the design should not change at the same time. The safe order is to copy each partner's values as they are, check that users see the same thing, and only then delete the hard-coded version.
+
+## Trade-offs
+
+**More backend work at the start.** An API takes longer to build than another constant in the frontend. I accepted that because we pay this cost once. The code change came back with every partner.
+
+**A new dependency.** Hard-coded values never fail to load, but an API call can. The frontend has to handle that case, and it must never treat a failed request as consent.
+
+**Less freedom per partner.** A partner that needs a new kind of consent still needs a code change. That is a good thing: new behaviour should be reviewed and tested.
+
+Tidying the settings into one file would have been cheaper. It would have made each change smaller, but every partner would still have waited for a release.
+
+## Result
+
+New partners launch through configuration. Their consent settings no longer need a frontend code change or a release.
+
+Engineering time goes to changes in how consent works, not to repeating the same edit each time a partner joins.
+
+## What I learned
+
+**Look at what repeats.** One hard-coded value is fine. The same code change for every new partner is a sign that the value is data.
+
+**Prefer changes that remove future work.** Changing where the values live ended a whole class of tasks.
+
+**Keep configuration small.** It is easy to add a setting for every possible need. Start with only the differences that already exist.
