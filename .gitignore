@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# testing
+/coverage
+
+# misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+npm-debug.log*
+
+# env files
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# claude code worktrees
+.claude/worktrees/
+
+# dev: keep durable AI-DLC artifacts, ignore working files
+.ai-dlc/**
+!.ai-dlc/*/
+!.ai-dlc/*/specs.md
+!.ai-dlc/*/design.md
