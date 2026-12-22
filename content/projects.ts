@@ -16,7 +16,7 @@ export const projects: Project[] = [
     name: "claude-marketplace",
     summary:
       "Claude Code plugins for software engineering: a Plan → Build → Ship pipeline with user checkpoints, review subagents and a git-safety hook.",
-    note: "The hook checks each shell command before Claude runs it, and blocks Git commands that can lose work, such as a hard reset.",
+    note: "The hook checks each shell command before Claude runs it, and blocks common Git commands that can lose work, such as a hard reset.",
     stack: ["JavaScript", "Claude Code"],
     source: "https://github.com/tvhoang3005/claude-marketplace",
     preview: {
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     name: "Audiora",
     summary:
       "Front end for a music-streaming app, with a persistent player, a play queue and charts.",
-    note: "The player sits outside the routes, so moving between pages never interrupts it. Redux holds the play state and keeps one audio element in sync.",
+    note: "The player sits outside the routes, so it stays mounted and keeps playing as you browse. Redux holds the play state and keeps one audio element in sync.",
     stack: ["React", "Redux Toolkit", "React Router", "Vite"],
     source: "https://github.com/tvhoang3005/Audio",
     preview: {
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     summary:
       "Animated bottom navigation where the notch slides to the selected tab.",
     note: "The bar is a single SVG path, redrawn as it animates. One spring value slides the notch sideways and another sets how deep it cuts.",
-    stack: ["React", "TypeScript", "Vite"],
+    stack: ["React", "TypeScript", "react-spring", "Vite"],
     source: "https://github.com/tvhoang3005/Nifty-Montalcini",
     preview: {
       src: "/projects/notch-tab-bar.png",

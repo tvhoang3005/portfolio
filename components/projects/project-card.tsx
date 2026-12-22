@@ -2,6 +2,14 @@ import Image from "next/image";
 import { Card, Link, SectionHeading, TagList } from "@/components/ui";
 import type { Project } from "@/content/projects";
 
+/** The card's inner width at each breakpoint: page, grid and card spacing taken off. */
+const PREVIEW_SIZES = [
+  "(min-width: 64rem) 26.625rem",
+  "(min-width: 48rem) calc(50vw - 5.375rem)",
+  "(min-width: 40rem) calc(100vw - 6.125rem)",
+  "calc(100vw - 4.625rem)",
+].join(", ");
+
 export function ProjectCard({ project }: { project: Project }) {
   const { name, summary, note, stack, source, demo, preview } = project;
 
@@ -12,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
         alt={preview.alt}
         width={1200}
         height={750}
-        sizes="(min-width: 64rem) 28rem, (min-width: 48rem) 45vw, 100vw"
+        sizes={PREVIEW_SIZES}
         className="mb-5 h-auto w-full rounded-control border border-border"
       />
       <SectionHeading>{name}</SectionHeading>
