@@ -1,50 +1,213 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { pages } from "./pages.mjs";
 
-const moving = {
-  transitionDelay: "1s",
-  transitionDuration: "2s",
-  animationDelay: "1s",
-  animationDuration: "2s",
-  animationIterationCount: "infinite",
-  scrollBehavior: "smooth",
-};
+const tokenDurations = ["0.15s", "0.25s", "0.4s"];
+const safeProperties = ["transform", "opacity", "clip-path"];
 
-const still = {
-  transitionDelay: "0s",
-  transitionDuration: "1e-05s",
-  animationDelay: "0s",
-  animationDuration: "1e-05s",
-  animationIterationCount: "1",
-  scrollBehavior: "auto",
-};
+// Real class names, so the samples get the same styles a component would.
+const samples = `
+  <div id="motion-samples" class="stagger">
+    <p class="animate-fade-up">fade-up</p>
+    <p class="animate-fade-in">fade-in</p>
+    <p class="animate-scale-in">scale-in</p>
+    <p class="transition-transform duration-fast ease-out">fast</p>
+    <p class="transition-transform duration-base ease-in-out">base</p>
+    <p class="transition-transform duration-slow ease-spring">slow</p>
+    <p class="transition-transform">default</p>
+    <p class="animate-fade-up">eighth</p>
+    <p class="animate-fade-up">ninth</p>
+  </div>
+  <p class="before:animate-fade-up after:animate-scale-in">pseudo</p>
+  <p class="transition-transform delay-150">delayed</p>
+  <div class="transition-transform duration-slow">
+    <p class="transition-transform">nested</p>
+  </div>`;
 
-for (const { reducedMotion, expected } of [
-  { reducedMotion: "no-preference", expected: moving },
-  { reducedMotion: "reduce", expected: still },
-] as const) {
-  for (const selector of ["html", "h1"]) {
-    test(`${selector} motion with prefers-reduced-motion: ${reducedMotion}`, async ({
-      page,
-    }) => {
-      await page.emulateMedia({ reducedMotion });
-      await page.goto("/");
+const sampleAnimations = [
+  "p.fade-up",
+  "p.fade-in",
+  "p.scale-in",
+  "p::before.fade-up",
+  "p::after.scale-in",
+];
 
-      const styles = await page
-        .locator(selector)
-        .evaluate((element: HTMLElement, style) => {
-          Object.assign(element.style, style);
-          const computed = getComputedStyle(element);
-          return {
-            transitionDelay: computed.transitionDelay,
-            transitionDuration: computed.transitionDuration,
-            animationDelay: computed.animationDelay,
-            animationDuration: computed.animationDuration,
-            animationIterationCount: computed.animationIterationCount,
-            scrollBehavior: computed.scrollBehavior,
-          };
-        }, moving);
+const addSamples = (page: Page) =>
+  page.evaluate(
+    (html) => document.body.insertAdjacentHTML("beforeend", html),
+    samples,
+  );
 
-      expect(styles).toEqual(expected);
+/** Timing of every element, ::before and ::after that animates or transitions. */
+const readMotion = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll("*")].flatMap((element) =>
+      ["", "::before", "::after"].flatMap((pseudo) => {
+        const style = getComputedStyle(element, pseudo || null);
+        if (pseudo && style.content === "none") return [];
+
+        const list = (value: string) => value.split(", ");
+        const animated = style.animationName !== "none";
+        const durations = [
+          ...(animated ? list(style.animationDuration) : []),
+          ...list(style.transitionDuration).filter((value) => value !== "0s"),
+        ];
+        const delays = [
+          ...(animated ? list(style.animationDelay) : []),
+          ...list(style.transitionDelay),
+        ];
+        const name = `${element.tagName.toLowerCase()}${pseudo}`;
+        const animation = `${name}.${style.animationName}`;
+        const className = element.getAttribute("class");
+        return durations.length > 0
+          ? [{ animation, className, durations, delays }]
+          : [];
+      }),
+    ),
+  );
+
+for (const path of [...pages, "/not-a-page"]) {
+  test(`${path} uses only motion tokens and safe properties`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(path);
+    await addSamples(page);
+
+    const motion = await readMotion(page);
+    expect(motion.map(({ animation }) => animation)).toEqual(
+      expect.arrayContaining(sampleAnimations),
+    );
+    expect(
+      motion.filter(({ durations }) =>
+        durations.some((value) => !tokenDurations.includes(value)),
+      ),
+    ).toEqual([]);
+
+    const properties = await page.evaluate(() => {
+      const read = (rules: CSSRuleList): string[] =>
+        [...rules].flatMap((rule) => {
+          if (rule instanceof CSSKeyframeRule) return [...rule.style];
+          return "cssRules" in rule ? read(rule.cssRules as CSSRuleList) : [];
+        });
+      return [...document.styleSheets].flatMap((sheet) => read(sheet.cssRules));
     });
-  }
+    expect(properties).toContain("transform");
+    expect(properties).toContain("opacity");
+    expect(properties.filter((key) => !safeProperties.includes(key))).toEqual(
+      [],
+    );
+  });
+
+  test(`${path} is still with prefers-reduced-motion: reduce`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    await addSamples(page);
+
+    const motion = await readMotion(page);
+    expect(motion.map(({ animation }) => animation)).toEqual(
+      expect.arrayContaining(sampleAnimations),
+    );
+    expect(
+      motion.filter(
+        ({ durations, delays }) =>
+          durations.some((value) => value !== "1e-05s") ||
+          delays.some((value) => value !== "0s"),
+      ),
+    ).toEqual([]);
+  });
 }
+
+test("motion classes apply their tokens, and stagger delays each child", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await addSamples(page);
+
+  const styles = await page
+    .locator("#motion-samples > *")
+    .evaluateAll((elements) =>
+      elements.map((element) => {
+        const style = getComputedStyle(element);
+        return {
+          animation: style.animationName,
+          duration:
+            style.animationName === "none"
+              ? style.transitionDuration
+              : style.animationDuration,
+          delay: Math.round(parseFloat(style.animationDelay) * 1000),
+        };
+      }),
+    );
+
+  expect(styles).toEqual([
+    { animation: "fade-up", duration: "0.4s", delay: 0 },
+    { animation: "fade-in", duration: "0.4s", delay: 70 },
+    { animation: "scale-in", duration: "0.4s", delay: 140 },
+    { animation: "none", duration: "0.15s", delay: 210 },
+    { animation: "none", duration: "0.25s", delay: 280 },
+    { animation: "none", duration: "0.4s", delay: 350 },
+    { animation: "none", duration: "0.15s", delay: 420 },
+    { animation: "fade-up", duration: "0.4s", delay: 490 },
+    { animation: "fade-up", duration: "0.4s", delay: 490 },
+  ]);
+
+  const easing = (text: string) =>
+    page
+      .getByText(text, { exact: true })
+      .evaluate(
+        (element) => getComputedStyle(element).transitionTimingFunction,
+      );
+  expect(await easing("fast")).toBe("cubic-bezier(0.16, 1, 0.3, 1)");
+  expect(await easing("base")).toBe("cubic-bezier(0.65, 0, 0.35, 1)");
+  expect(await easing("slow")).toMatch(/^linear\(/);
+
+  await expect(page.getByText("nested", { exact: true })).toHaveCSS(
+    "transition-duration",
+    "0.15s",
+  );
+});
+
+test("a finished entrance leaves the element free for hover effects", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await addSamples(page);
+
+  const { before, after } = await page
+    .locator("#motion-samples > .animate-fade-up")
+    .first()
+    .evaluate(async (element) => {
+      const animations = element.getAnimations();
+      await Promise.all(animations.map(({ finished }) => finished));
+      return {
+        before: animations.length,
+        after: element.getAnimations().length,
+      };
+    });
+  expect(before).toBe(1);
+  expect(after).toBe(0);
+});
+
+test("reduced motion overrides smooth scrolling and endless animations", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const styles = await page.locator("html").evaluate((element: HTMLElement) => {
+    element.style.scrollBehavior = "smooth";
+    element.style.animationIterationCount = "infinite";
+    const { scrollBehavior, animationIterationCount } =
+      getComputedStyle(element);
+    return { scrollBehavior, animationIterationCount };
+  });
+
+  expect(styles).toEqual({
+    scrollBehavior: "auto",
+    animationIterationCount: "1",
+  });
+});

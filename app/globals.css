@@ -6,6 +6,8 @@
   --text-*: initial;
   --radius-*: initial;
   --container-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
 
   --color-background: light-dark(#ffffff, #0b0d10);
   --color-surface: light-dark(#f6f7f8, #15181c);
@@ -38,6 +40,109 @@
 
   --container-page: 64rem;
   --container-text: 42rem;
+
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  /* Delay between one child of a stagger parent and the next. */
+  --stagger-step: 70ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(
+    0,
+    0.12 5%,
+    0.372 10%,
+    0.638 15%,
+    0.853 20%,
+    0.997 25%,
+    1.071 30%,
+    1.094 35%,
+    1.086 40%,
+    1.038 50%,
+    1.002 60%,
+    0.991 70%,
+    0.998 90%,
+    1
+  );
+
+  /* What the transition-* classes use when no duration or easing is given. */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-out) backwards;
+  --animate-fade-in: fade-in var(--duration-slow) var(--ease-out) backwards;
+  --animate-scale-in: scale-in var(--duration-slow) var(--ease-out) backwards;
+
+  /* No "to": elements animate to their own styles, so hover transforms still work. */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+}
+
+/* Tailwind only registers this for its own duration classes. Without it, children
+   inherit their parent's duration. */
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+
+@utility duration-* {
+  --tw-duration: --value(--duration-*);
+  transition-duration: --value(--duration-*);
+}
+
+/* Starts each animated child one step after the previous one. From the eighth child
+   on they start together, so a long list doesn't stay hidden. */
+@utility stagger {
+  > :nth-child(n) {
+    --stagger-index: 0;
+    animation-delay: calc(var(--stagger-index) * var(--stagger-step));
+  }
+
+  > :nth-child(2) {
+    --stagger-index: 1;
+  }
+
+  > :nth-child(3) {
+    --stagger-index: 2;
+  }
+
+  > :nth-child(4) {
+    --stagger-index: 3;
+  }
+
+  > :nth-child(5) {
+    --stagger-index: 4;
+  }
+
+  > :nth-child(6) {
+    --stagger-index: 5;
+  }
+
+  > :nth-child(7) {
+    --stagger-index: 6;
+  }
+
+  > :nth-child(n + 8) {
+    --stagger-index: 7;
+  }
 }
 
 @layer base {
