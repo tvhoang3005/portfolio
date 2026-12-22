@@ -1,4 +1,5 @@
 import { CaseStudyCard } from "@/components/case-studies/case-study-card";
+import { PageTransition } from "@/components/layout/page-transition";
 import { SectionHeading } from "@/components/ui";
 import { getCaseStudies } from "@/lib/case-studies";
 import { pageMetadata } from "@/lib/metadata";
@@ -16,7 +17,7 @@ export default function CaseStudiesPage() {
   const studies = getCaseStudies();
 
   return (
-    <>
+    <PageTransition>
       <div className="max-w-text">
         <SectionHeading level={1}>Case studies</SectionHeading>
         <p className="mt-4 text-lead text-muted">{description}</p>
@@ -30,6 +31,6 @@ export default function CaseStudiesPage() {
           ))}
         </div>
       )}
-    </>
+    </PageTransition>
   );
 }

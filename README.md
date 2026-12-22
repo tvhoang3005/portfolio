@@ -40,7 +40,7 @@ Durations, easings, keyframes and the stagger step are tokens in `app/globals.cs
 - Use tokens for timing. ESLint rejects raw values such as `duration-150`, `"200ms"` or `{ duration: 200 }`.
 - Keep components as Server Components unless the effect needs the browser.
 - Don't fade text with a scroll-driven animation. It stops when the visitor stops scrolling, which leaves the text faded.
-- Don't handle `prefers-reduced-motion` in components. `app/globals.css` turns off animations and transitions for elements, `::before` and `::after`. It doesn't cover view transitions, so check the setting in JavaScript before starting one, as `components/layout/theme-toggle.tsx` does.
+- Don't handle `prefers-reduced-motion` in components. `app/globals.css` turns off animations and transitions for elements, `::before` and `::after`, and view transitions. If you call `startViewTransition` yourself, check the setting first and skip it, as `components/layout/theme-toggle.tsx` does.
 
 | Class                                                    | Use                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -61,6 +61,13 @@ Durations, easings, keyframes and the stagger step are tokens in `app/globals.cs
   <li className="animate-fade-up">Second</li>
 </ul>
 ```
+
+Pages cross-fade when the visitor follows a link or uses Back and Forward:
+
+- Wrap the content of every new `page.tsx` in `PageTransition`, or that page appears without a fade.
+- To move an element from one page to the next, wrap it in React's `<ViewTransition>` with the same `name` on both pages, `share="auto"` and `default="none"`, as `CaseStudyTitle` does.
+- Don't set `view-transition-name` in CSS. It would also apply to view transitions that aren't navigations.
+- React doesn't animate Back and Forward by default. `components/layout/history-transitions.tsx` works around that, so check it when upgrading Next.js or React.
 
 To add an animation:
 
