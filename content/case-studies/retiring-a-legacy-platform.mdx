@@ -1,0 +1,75 @@
+---
+title: "Retiring a legacy platform without breaking users"
+summary: Four enrolment and verification flows still ran on a legacy platform. I moved them to the current stack, then deleted the old code.
+role: Senior Frontend Developer
+period:
+  start: 2024-06
+stack: [TypeScript, React, Remix]
+tags: [Migration, Legacy code]
+---
+
+## Context
+
+I work on an Australian online marketplace. Four of its enrolment and verification flows still ran on a legacy platform: an older system, separate from the current stack.
+
+Enrolment and verification are steps on the way to something else. If one breaks, the user can be stuck.
+
+## Problem
+
+A legacy platform costs something even when nobody changes it. It needs its own knowledge, its own fixes and its own place in every plan. As long as one flow depends on it, nobody can switch it off.
+
+The flows were also the reason to be careful. A rewrite that loses a step or an edge case can block real people. A migration like this needs a plan that keeps the product working at every step.
+
+## Approach
+
+I moved the flows to the current stack and deleted the old code only after that. The old path is the safety net, so it goes last.
+
+<Figure
+  src="/case-studies/retiring-a-legacy-platform.svg"
+  alt="Four steps in order: map the flow, build it on the current stack, move users while the old path still works, then delete the old code. If something breaks while users move, they go back to the old path."
+  width={560}
+  height={470}
+  caption="A safe path off an old platform, one flow at a time"
+/>
+
+### Map the flows first
+
+Old code often holds rules that nobody wrote down. Before moving a flow, you need to know where users enter it, what each step checks, where they go next and what happens when a step fails. That map becomes the checklist for the new version.
+
+### Agree on the plan
+
+Moving a page is also a chance to change it, so this was not only an engineering decision. For the ID verification page, I proposed a plan to Product and Design. It included the option that Design preferred. Comparing options on paper is much cheaper than comparing them in code.
+
+### Move one flow at a time
+
+Moving everything at once means one large release, and one large problem if it goes wrong. Separate flows can move separately. A sensible order starts where a mistake costs least and leaves the riskiest flow until the approach has been proven.
+
+### Keep both paths working
+
+While a flow moves, the old version should still work. If the new one has a problem, users can go back to a path that is known to be good, and the team can fix the problem without pressure.
+
+### Make deletion boring
+
+Deleting is safe when nothing uses the code any more. That needs evidence: no links lead to the old path, no traffic reaches it, and tests cover the new one. Then the deletion is a clean-up, not a risk.
+
+## Trade-offs
+
+**Two versions for a while.** Keeping both paths means more to maintain during the move. That is the price of a way back, and it stays small only if the move has a clear end.
+
+**Slower than one big switch.** Going flow by flow takes more releases. In return, each one is small enough to understand and to undo.
+
+**Work that users do not see.** A good migration looks like nothing happened. Its value has to be explained up front, which is one more reason to share the plan early.
+
+Leaving the old platform alone would have been the cheapest choice in the short term. But the cost of keeping it returns every month, and the knowledge needed to remove it fades.
+
+## Result
+
+All four flows run on the current stack, and the old code is gone. There is one place to change, test and fix them.
+
+## What I learned
+
+**A migration ends with the deletion.** Until the old code is gone, you have two systems instead of one.
+
+**Bring options, not only a plan.** Showing Product and Design the choices, including the one Design preferred, turns a technical migration into a shared decision.
+
+**Plan the way back before the way forward.** It is easier to move with confidence when a mistake can be undone.
