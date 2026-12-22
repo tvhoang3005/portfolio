@@ -26,7 +26,7 @@ One slow run on a shared machine should not block a PR.
 | AC1, AC6 | `lighthouserc.mjs`, plus a run with a deliberate failure | CI |
 | AC2 | `e2e/accessibility.spec.ts`, plus a run with a deliberate failure | browser |
 | AC3 | Both read `e2e/pages.mjs` | review |
-| AC4 | Layout shift budget; font requests | CI, browser |
+| AC4 | Layout shift budget; `e2e/font.spec.ts` | CI, browser |
 | AC5 | `e2e/reduced-motion.spec.ts` | browser |
 
 ## Waves
