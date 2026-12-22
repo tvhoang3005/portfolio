@@ -30,3 +30,33 @@ CI runs all of these on every pull request, with `format:check` instead of `form
 - `content/`: case studies and other written content
 - `lib/`: shared helpers
 - `public/`: static files
+
+## Motion
+
+Durations, easings, keyframes and the stagger step are tokens in `app/globals.css`.
+
+- Use CSS and browser APIs, not an animation library. Scripts are limited to 160 KB, and Next.js and React use about 145 KB of it.
+- Animate only `transform` and `opacity`, plus `clip-path` for view transitions. Anything else can shift the layout.
+- Use tokens for timing. ESLint rejects raw values such as `duration-150`, `"200ms"` or `{ duration: 200 }`.
+- Keep components as Server Components unless the effect needs the browser.
+- Don't handle `prefers-reduced-motion` in components. `app/globals.css` turns off animations and transitions for elements, `::before` and `::after`. View transitions need their own rule.
+
+| Class                                                    | Use                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `animate-fade-up`, `animate-fade-in`, `animate-scale-in` | Entrance animations                                                                                    |
+| `stagger`                                                | On the parent: starts each child 70 ms after the previous one. From the eighth on, they start together |
+| `duration-fast`, `duration-base`, `duration-slow`        | 150, 250 and 400 ms, with a `transition-*` class                                                       |
+| `ease-out`, `ease-in-out`, `ease-spring`                 | Easing, with a `transition-*` class                                                                    |
+
+```tsx
+<ul className="stagger">
+  <li className="animate-fade-up">First</li>
+  <li className="animate-fade-up">Second</li>
+</ul>
+```
+
+To add an animation:
+
+1. Add its `@keyframes` and an `--animate-<name>` token next to the others in `app/globals.css`, using the duration and easing tokens.
+2. Use it as `animate-<name>`.
+3. Add a sample with that class to `e2e/reduced-motion.spec.ts` and to the results it expects, then run `npm run build && npm run test:e2e`. The tests check every element on every page, with and without reduced motion.

@@ -8,6 +8,9 @@ import { defineConfig, globalIgnores } from "eslint/config";
 // which ESLint selectors can't contain.
 const arbitraryValue = String.raw`/(^|[\s:!-])\[[^\]]*\](?!:)|\x2f\[[^\]]*[\d(]|[-\x2f]\([^)]*--[^)]*\)(?!:)/`;
 
+// Matches duration-150, hover:delay-75, 200ms, 0.2s and 2s, but not 1990s.
+const rawDuration = String.raw`/(^|[\s:!])(duration|delay)-\d|\dms\b|\.\d+s\b|(^|[\s:,])\d{1,2}s\b/`;
+
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -27,6 +30,11 @@ export default defineConfig([
           selector: `:matches(Literal[value=${arbitraryValue}], TemplateElement[value.raw=${arbitraryValue}])`,
           message:
             "Use a token from app/globals.css instead of an arbitrary value.",
+        },
+        {
+          selector: `:matches(Literal[value=${rawDuration}], TemplateElement[value.raw=${rawDuration}], Property[key.name=/^(duration|delay)$/] > Literal[raw=/^[\\d.]/])`,
+          message:
+            "Use a duration token from app/globals.css, such as duration-fast.",
         },
       ],
     },
