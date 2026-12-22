@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" text-anchor="middle">
+  <style>
+    .page { fill: #ffffff }
+    .box { fill: #f6f7f8; stroke: #565c66 }
+    .key { fill: #1d4ed8 }
+    .text { fill: #16181d }
+    .on-key { fill: #ffffff }
+    .arrow { stroke: #565c66; fill: none; stroke-width: 2 }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #0b0d10 }
+      .box { fill: #15181c; stroke: #a3aab5 }
+      .key { fill: #8ab4ff }
+      .text { fill: #eceef1 }
+      .on-key { fill: #0b0d10 }
+      .arrow { stroke: #a3aab5 }
+    }
+  </style>
+  <rect class="page" width="560" height="400" />
+  <g class="box">
+    <rect x="160" y="24" width="240" height="70" rx="8" />
+    <rect x="130" y="140" width="300" height="80" rx="8" />
+    <rect x="20" y="296" width="230" height="80" rx="8" />
+  </g>
+  <rect class="key" x="310" y="296" width="230" height="80" rx="8" />
+  <g class="text">
+    <text x="280" y="65">An alert fires</text>
+    <text x="280" y="174">Did any in-scope</text><text x="280" y="199">events fail?</text>
+    <text x="135" y="342">Fix the service</text>
+    <text x="106" y="264">Yes</text><text x="454" y="264">No</text>
+  </g>
+  <g class="on-key"><text x="425" y="330">Fix the measurement</text><text x="425" y="355">and the threshold</text></g>
+  <path class="arrow" d="M280 99v34m-6-7 6 7 6-7M135 290v-35q0-8 8-8h50v-22M135 290m-6-7 6 7 6-7M425 290v-35q0-8-8-8h-50v-22M425 290m-6-7 6 7 6-7" />
+</svg>

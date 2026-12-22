@@ -1,0 +1,80 @@
+---
+title: "Making an SLO alert trustworthy again"
+summary: An SLO alert fired, but every event in scope had succeeded. I showed this with data, then fixed the measurement and the threshold.
+role: Senior Frontend Developer
+period:
+  start: 2024-06
+stack: [Distributed tracing, SLOs]
+tags: [Observability, Reliability]
+---
+
+## Context
+
+I own the Partnerships domain of an Australian online marketplace. Two of its pipelines are partner onboarding and insurance submissions.
+
+I added tracing and SLOs to both, so that we could find problems from data rather than from users.
+
+Four terms help with the rest of this page:
+
+- **Tracing** records the path of one request through every system it touches.
+- **An SLI** (service level indicator) is a measurement, such as the share of submissions that succeed.
+- **An SLO** (service level objective) is the target for that measurement over a period, such as 99.9% over 30 days.
+- **The alert threshold** decides how far the measurement may slip before someone is told.
+
+## Problem
+
+The alert for insurance submissions fired. Taken at face value, it said that submissions were failing.
+
+They were not. Every event in scope, meaning every event the SLO was meant to cover, had succeeded.
+
+A false alarm looks harmless, but it has a cost. Someone stops their work to investigate. Worse, people learn that the alert can be ignored, and then they ignore the real one too.
+
+## Approach
+
+An alert makes a claim. Before changing anything, I checked whether the claim was true.
+
+<Figure
+  src="/case-studies/trustworthy-slo-alert.svg"
+  alt="An alert fires. The next question is whether any in-scope events failed. If yes, fix the service. If no, fix the measurement and the threshold."
+  width={560}
+  height={400}
+  caption="Check the claim first, then decide what to fix"
+/>
+
+### Check the events, not the chart
+
+A chart shows the SLI, and the SLI was the thing in doubt. The strongest evidence comes from the events themselves: which ones were in scope, and how did each one end?
+
+All of them had succeeded. The alert did not match what had happened.
+
+### Fix the measurement
+
+An SLI is a fraction: good events divided by valid events. It can go wrong in either part. It may count events that should not be there, or it may fail to recognise a success.
+
+I corrected the SLI so that it measures what the SLO promises.
+
+### Fix the threshold
+
+A correct SLI can still raise false alarms if the threshold does not fit the traffic. As a general example, take low traffic. With a target of 99.9%, a pipeline needs 1,000 events in the period before it can afford one failure. With only 100 events, a single failure misses the target, so an alert tied closely to that target fires on a single failure.
+
+I changed the threshold as well as the SLI. Fixing only one of the two can leave a reason to doubt the next alert.
+
+## Trade-offs
+
+**Investigating takes longer than silencing.** Muting the alert would have ended the noise at once. It would also have removed the warning for a real failure.
+
+**A changed threshold can hide problems.** An alert that fires less often may also fire later. That is why the evidence came first: a threshold should change because the data supports it, not because the alert is annoying.
+
+**A narrower measurement sees less.** If a fix takes events out of an SLI, someone has to decide that they do not matter to this target.
+
+## Result
+
+I fixed the SLI and the threshold, so the alert can be trusted again.
+
+## What I learned
+
+**An alert is a product.** It has users, and they stop using it when it lets them down. It needs maintenance like any other feature.
+
+**Prove it before you tune it.** "The alert is probably wrong" is a guess. "Every event in scope succeeded" is a reason to change it.
+
+**An alert worth waking up for** passes three tests: a user is affected, someone can act on it now, and waiting until morning would make it worse. Anything else can be a chart or a ticket.
