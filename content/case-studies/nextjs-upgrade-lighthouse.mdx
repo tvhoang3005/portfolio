@@ -1,0 +1,91 @@
+---
+title: "Upgrading Next.js 12 to 13 and reaching Lighthouse 90+"
+summary: I led a major framework upgrade. Across several projects, my performance work raised Lighthouse performance scores to 90+ on key pages.
+role: Senior Frontend Developer
+period:
+  start: 2022-10
+  end: 2024-06
+stack: [Next.js, React]
+tags: [Performance, Upgrade]
+---
+
+## Context
+
+At Persol Tech Studio I was a Senior Frontend Developer. I led the upgrade from Next.js 12 to 13, and I worked on performance and SEO across several projects.
+
+The upgrade and the performance work are two different jobs. One changes the foundation, and the other changes what users feel. This page covers both, because each one is easier when the other is done well.
+
+Lighthouse is a tool from Google that tests a web page. It gives a performance score out of 100.
+
+## Problem
+
+A framework that falls behind gets more expensive to update. Most fixes and all new features arrive in newer versions, and each skipped version makes the next step larger.
+
+Slow pages have a more direct cost. Visitors wait, and some leave. Speed is also one of the signals that search engines use.
+
+A major upgrade is a risk of its own, though. It touches every page at once, including pages that nobody plans to change.
+
+## Approach
+
+It is safer to keep the two jobs apart. If an upgrade and a performance change ship together and a page breaks, or gets faster, nobody can tell which one did it.
+
+<Figure
+  src="/case-studies/nextjs-upgrade-lighthouse.svg"
+  alt="Four steps in order: upgrade without changing behaviour, measure key pages, fix the largest cost, then measure again. The last step leads back to fixing the next largest cost."
+  width={560}
+  height={470}
+  caption="A safe order: upgrade first, then improve in measured steps"
+/>
+
+### Plan the upgrade around what breaks
+
+Next.js 13 is best known for the App Router, a new way to define pages, but moving to it is optional. The existing Pages Router still works, so the version upgrade and the move to a new router can be separate decisions.
+
+The version itself brings requirements: Next.js 13 needs React 18 and a newer Node.js, so those upgrades come first. Two smaller changes can then reach almost every page:
+
+- **Links.** `next/link` now renders its own `<a>` element.
+- **Images.** `next/image` has a new implementation, and the old one moved to `next/legacy/image`.
+
+```tsx
+// Next.js 12
+<Link href="/about">
+  <a>About</a>
+</Link>
+
+// Next.js 13
+<Link href="/about">About</Link>
+```
+
+Next.js provides codemods, scripts that make edits like these automatically. They handle the repetition, but a person still has to check the pages. Image layout deserves the most attention, because a change there can be visible without causing an error.
+
+### Find the largest cost first
+
+Performance advice is easy to find and hard to rank. The useful question is what costs this page the most. The answer is usually in one of three places:
+
+- **Images.** Serve the size the screen needs, reserve the space before the image loads, and load the main image early.
+- **Bundles.** These are the JavaScript files a page downloads. Make them smaller, and load code for hidden or rarely used parts only when someone needs it.
+- **Rendering.** Prepare on the server what does not depend on the visitor, so the first view does not wait for the browser to build it.
+
+### Measure so the result means something
+
+A Lighthouse score changes from run to run, even when the page does not. One good run proves little. Run it several times under the same conditions, compare the medians, and change one thing at a time.
+
+## Trade-offs
+
+**Upgrading before improving.** If the upgrade goes first, users may see little change while it is under way. In return, later work starts from a supported version and is not done twice.
+
+**Key pages, not every page.** Work on the most important pages pays back sooner. The others improve only where they share code.
+
+**A score is not the goal.** Lighthouse tests a page in a controlled setting. It is a good guide and easy to share, but real visitors have other devices and networks.
+
+## Result
+
+I led the upgrade to Next.js 13, adopted its new features and improved the application's performance. Across several projects, my performance and SEO work raised Lighthouse performance scores to 90+ on key pages.
+
+## What I learned
+
+**Separate moving from improving.** Small changes with one purpose are easier to review, test and undo.
+
+**Measure before the first change.** Without a starting point, there is no way to show that the work helped.
+
+**Protect the result.** A good score fades as features are added. A performance budget from the first day helps: a slow change is then caught in review, not months later.
