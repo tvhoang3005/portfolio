@@ -25,7 +25,7 @@ Four terms help with the rest of this page:
 
 The alert for insurance submissions fired. Taken at face value, it said that submissions were failing.
 
-They were not. Every event the SLO was meant to cover had succeeded.
+They were not. Every event in scope, meaning every event the SLO was meant to cover, had succeeded.
 
 A false alarm looks harmless, but it has a cost. Someone stops their work to investigate. Worse, people learn that the alert can be ignored, and then they ignore the real one too.
 
@@ -55,7 +55,7 @@ I corrected the SLI so that it measures what the SLO promises.
 
 ### Fix the threshold
 
-A correct SLI can still raise false alarms if the threshold does not fit the traffic. As a general example, take low traffic. With a target of 99.9%, a pipeline needs 1,000 events in the period before it can afford one failure. With only 100 events, a single failure misses the target, so an alert tied closely to that target fires on almost anything.
+A correct SLI can still raise false alarms if the threshold does not fit the traffic. As a general example, take low traffic. With a target of 99.9%, a pipeline needs 1,000 events in the period before it can afford one failure. With only 100 events, a single failure misses the target, so an alert tied closely to that target fires on a single failure.
 
 I changed the threshold as well as the SLI. Fixing only one of the two can leave a reason to doubt the next alert.
 
@@ -69,7 +69,7 @@ I changed the threshold as well as the SLI. Fixing only one of the two can leave
 
 ## Result
 
-I fixed the SLI and the threshold, so the alert can be trusted again. When it fires, it is a reason to look at the service, not at the alert.
+I fixed the SLI and the threshold, so the alert can be trusted again.
 
 ## What I learned
 
