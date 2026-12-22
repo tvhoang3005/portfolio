@@ -1,5 +1,5 @@
 import { Section } from "@/components/home/section";
-import { SectionHeading, Tag } from "@/components/ui";
+import { SectionHeading, TagList } from "@/components/ui";
 import { skills } from "@/content/profile";
 
 export function Skills() {
@@ -9,13 +9,9 @@ export function Skills() {
         {skills.map(({ area, items }) => (
           <div key={area}>
             <SectionHeading level={3}>{area}</SectionHeading>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {items.map((item) => (
-                <li key={item}>
-                  <Tag>{item}</Tag>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-3">
+              <TagList items={items} />
+            </div>
           </div>
         ))}
       </div>

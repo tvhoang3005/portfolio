@@ -2,8 +2,6 @@ import { profile } from "@/content/profile";
 
 export const siteName = profile.name;
 
-export const navLinks = [{ href: "/", label: "Home" }];
-
 export const footerLinks = [
   { href: "https://github.com/tvhoang3005", label: "GitHub" },
   {

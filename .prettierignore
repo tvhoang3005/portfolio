@@ -5,3 +5,6 @@ next-env.d.ts
 package-lock.json
 .ai-dlc
 .claude
+
+# Prettier only supports MDX 1 and breaks MDX comments
+*.mdx

@@ -1,12 +1,8 @@
-/** Year and month, such as "2024-06". */
-type YearMonth = `${number}-${number}`;
+import type { Period } from "@/lib/period";
 
-export type Job = {
+type Job = Period & {
   company: string;
   role: string;
-  start: YearMonth;
-  /** Leave out for the current job. */
-  end?: YearMonth;
   highlights: string[];
 };
 
