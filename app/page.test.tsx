@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test } from "vitest";
 import HomePage from "@/app/page";
-import { featuredProjects, jobs } from "@/content/profile";
+import { jobs } from "@/content/profile";
+import { projects as allProjects } from "@/content/projects";
 
 beforeEach(() => {
   render(<HomePage />);
@@ -82,7 +83,7 @@ test("describes every featured project and links to its source", () => {
 
   expect(projects).toHaveLength(4);
   for (const [index, project] of projects.entries()) {
-    const { summary, stack } = featuredProjects[index];
+    const { summary, stack } = allProjects[index];
     expect(within(project).getByText(summary)).toBeInTheDocument();
     expect(
       within(project)
@@ -94,4 +95,10 @@ test("describes every featured project and links to its source", () => {
       expect.stringMatching(/^https:\/\/github\.com\/tvhoang3005\//),
     );
   }
+});
+
+test("leads to the projects page", () => {
+  expect(
+    screen.getByRole("link", { name: "See all projects" }),
+  ).toHaveAttribute("href", "/projects");
 });

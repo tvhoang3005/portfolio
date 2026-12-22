@@ -6,13 +6,6 @@ type Job = Period & {
   highlights: string[];
 };
 
-export type Project = {
-  name: string;
-  summary: string;
-  stack: string[];
-  source: string;
-};
-
 export const profile = {
   name: "Hoang Truong",
   role: "Senior Frontend Engineer",
@@ -101,35 +94,4 @@ export const skills = [
     ],
   },
   { area: "AI-assisted", items: ["Claude Code", "GitHub Copilot"] },
-];
-
-export const featuredProjects: Project[] = [
-  {
-    name: "claude-marketplace",
-    summary:
-      "Claude Code plugins for software engineering: a Plan → Build → Ship pipeline with user checkpoints, review subagents and a git-safety hook.",
-    stack: ["JavaScript", "Claude Code"],
-    source: "https://github.com/tvhoang3005/claude-marketplace",
-  },
-  {
-    name: "Audiora",
-    summary:
-      "Front end for a music-streaming app, with a persistent player, a play queue and charts.",
-    stack: ["React", "Redux Toolkit", "React Router", "Vite"],
-    source: "https://github.com/tvhoang3005/Audio",
-  },
-  {
-    name: "Draggable List",
-    summary:
-      "Drag-to-reorder list that never re-renders React while dragging, based on the classic react-spring demo.",
-    stack: ["React", "TypeScript", "react-spring"],
-    source: "https://github.com/tvhoang3005/Draggable-List",
-  },
-  {
-    name: "Notch Tab Bar",
-    summary:
-      "Animated bottom navigation where the notch slides to the selected tab.",
-    stack: ["React", "TypeScript", "Vite"],
-    source: "https://github.com/tvhoang3005/Nifty-Montalcini",
-  },
 ];
