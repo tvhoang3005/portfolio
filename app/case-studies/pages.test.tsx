@@ -47,7 +47,7 @@ test("the index shows a card for each case study", () => {
   expect(
     screen
       .getAllByRole("article")
-      .map((card) => within(card).getByRole("link")),
+      .map((card) => within(card).getByRole("heading", { level: 2 })),
   ).toHaveLength(2);
 });
 
