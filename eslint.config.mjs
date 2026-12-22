@@ -35,6 +35,8 @@ export default defineConfig([
     ".next/**",
     "out/**",
     "coverage/**",
+    "test-results/**",
+    ".lighthouseci/**",
     "next-env.d.ts",
     ".claude/**",
   ]),
