@@ -39,14 +39,19 @@ Durations, easings, keyframes and the stagger step are tokens in `app/globals.cs
 - Animate only `transform` and `opacity`, plus `clip-path` for view transitions. Anything else can shift the layout.
 - Use tokens for timing. ESLint rejects raw values such as `duration-150`, `"200ms"` or `{ duration: 200 }`.
 - Keep components as Server Components unless the effect needs the browser.
+- Don't fade text with a scroll-driven animation. It stops when the visitor stops scrolling, which leaves the text faded.
 - Don't handle `prefers-reduced-motion` in components. `app/globals.css` turns off animations and transitions for elements, `::before` and `::after`. View transitions need their own rule.
 
 | Class                                                    | Use                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `animate-fade-up`, `animate-fade-in`, `animate-scale-in` | Entrance animations                                                                                    |
 | `stagger`                                                | On the parent: starts each child 70 ms after the previous one. From the eighth on, they start together |
+| `reveal`                                                 | Slides content up as it scrolls into view                                                              |
+| `draw-down`                                              | Draws a vertical line as it scrolls into view                                                          |
 | `duration-fast`, `duration-base`, `duration-slow`        | 150, 250 and 400 ms, with a `transition-*` class                                                       |
 | `ease-out`, `ease-in-out`, `ease-spring`                 | Easing, with a `transition-*` class                                                                    |
+
+`reveal` and `draw-down` follow the scroll position, so durations and `stagger` don't affect them. Browsers without scroll-driven animations show the final state.
 
 ```tsx
 <ul className="stagger">

@@ -20,6 +20,7 @@ const samples = `
   </div>
   <p class="before:animate-fade-up after:animate-scale-in">pseudo</p>
   <p class="transition-transform delay-150">delayed</p>
+  <p class="reveal">scroll</p>
   <div class="transition-transform duration-slow">
     <p class="transition-transform">nested</p>
   </div>`;
@@ -28,6 +29,7 @@ const sampleAnimations = [
   "p.fade-up",
   "p.fade-in",
   "p.scale-in",
+  "p.slide-up",
   "p::before.fade-up",
   "p::after.scale-in",
 ];
@@ -48,8 +50,10 @@ const readMotion = (page: Page) =>
 
         const list = (value: string) => value.split(", ");
         const animated = style.animationName !== "none";
+        const followsScroll =
+          animated && style.getPropertyValue("animation-timeline") !== "auto";
         const durations = [
-          ...(animated ? list(style.animationDuration) : []),
+          ...(animated && !followsScroll ? list(style.animationDuration) : []),
           ...list(style.transitionDuration).filter((value) => value !== "0s"),
         ];
         const delays = [
@@ -59,8 +63,8 @@ const readMotion = (page: Page) =>
         const name = `${element.tagName.toLowerCase()}${pseudo}`;
         const animation = `${name}.${style.animationName}`;
         const className = element.getAttribute("class");
-        return durations.length > 0
-          ? [{ animation, className, durations, delays }]
+        return durations.length > 0 || followsScroll
+          ? [{ animation, className, durations, delays, followsScroll }]
           : [];
       }),
     ),
@@ -112,7 +116,8 @@ for (const path of [...pages, "/not-a-page"]) {
     );
     expect(
       motion.filter(
-        ({ durations, delays }) =>
+        ({ durations, delays, followsScroll }) =>
+          followsScroll ||
           durations.some((value) => value !== "1e-05s") ||
           delays.some((value) => value !== "0s"),
       ),

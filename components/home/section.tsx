@@ -13,7 +13,7 @@ export function Section({
   return (
     <section aria-labelledby={headingId}>
       <SectionHeading id={headingId}>{title}</SectionHeading>
-      <div className="mt-6">{children}</div>
+      <div className="mt-6 reveal">{children}</div>
     </section>
   );
 }

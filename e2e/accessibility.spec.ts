@@ -20,7 +20,11 @@ for (const [device, viewport] of Object.entries(viewports)) {
           // Text that is still fading in has too little contrast.
           await page.evaluate(() =>
             Promise.all(
-              document.getAnimations().map(({ finished }) => finished),
+              document
+                .getAnimations()
+                // Scroll-driven animations only finish by scrolling.
+                .filter(({ timeline }) => timeline instanceof DocumentTimeline)
+                .map(({ finished }) => finished),
             ),
           );
 

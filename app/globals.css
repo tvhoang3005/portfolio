@@ -145,6 +145,38 @@
   }
 }
 
+/* Slides content up over the first 8rem it scrolls into view. It doesn't fade: the
+   animation stops with the scrolling, so text would stay faded at the screen's edge. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: slide-up linear backwards;
+    animation-timeline: view();
+    animation-range: cover 0% cover 8rem;
+  }
+}
+
+/* Draws a line from top to bottom, with its end about two thirds down the screen. */
+@utility draw-down {
+  @supports (animation-timeline: view()) {
+    transform-origin: top;
+    animation: draw-down linear backwards;
+    animation-timeline: view(block 0% 35%);
+    animation-range: entry-crossing 0% entry-crossing 100%;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes draw-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light dark;
@@ -173,6 +205,8 @@
       animation-delay: 0s !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
+      /* Scroll-driven animations ignore durations. */
+      animation-timeline: auto !important;
       transition-delay: 0s !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
