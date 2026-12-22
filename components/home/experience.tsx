@@ -6,11 +6,11 @@ import { formatPeriod } from "@/lib/period";
 export function Experience() {
   return (
     <Section title="Experience">
-      <ol className="flex flex-col gap-10">
+      <ol className="relative flex flex-col gap-10 pl-8 before:absolute before:inset-y-2 before:left-1.25 before:border-l-2 before:border-border after:absolute after:inset-y-2 after:left-1.25 after:draw-down after:border-l-2 after:border-accent">
         {jobs.map((job) => (
           <li
             key={job.company}
-            className="grid gap-x-8 gap-y-2 border-t border-border pt-6 md:grid-cols-4"
+            className="relative grid gap-x-8 gap-y-2 not-first:reveal before:absolute before:top-2 before:-left-8 before:z-10 before:size-3 before:rounded-full before:border-6 before:border-accent md:grid-cols-4"
           >
             <p className="text-muted">{formatPeriod(job)}</p>
             <div className="max-w-text md:col-span-3">
