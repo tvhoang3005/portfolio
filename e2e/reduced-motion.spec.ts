@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { profile } from "@/content/profile";
 import { pages } from "./pages.mjs";
 
 const tokenDurations = ["0.15s", "0.25s", "0.4s"];
@@ -210,4 +211,54 @@ test("reduced motion overrides smooth scrolling and endless animations", async (
     scrollBehavior: "auto",
     animationIterationCount: "1",
   });
+});
+
+const heroLines = (page: Page) =>
+  page.locator("main .stagger", { has: page.locator("h1") }).locator("> *");
+
+test("hero lines fade up one after another", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  const lines = await heroLines(page).evaluateAll((elements) =>
+    elements.map((element) => {
+      const { animationName, animationDelay } = getComputedStyle(element);
+      return {
+        animation: animationName,
+        delay: Math.round(parseFloat(animationDelay) * 1000),
+      };
+    }),
+  );
+  expect(lines).toEqual(
+    [0, 70, 140, 210, 280].map((delay) => ({ animation: "fade-up", delay })),
+  );
+  await expect(heroLines(page)).toHaveText([
+    profile.name,
+    profile.role,
+    profile.summary,
+    profile.location,
+    "Download CV (PDF)",
+  ]);
+});
+
+test("hero shows in its final state with prefers-reduced-motion: reduce", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  // The animations still run, for 0.01ms, so give them a frame to end.
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+  const lines = await heroLines(page).evaluateAll((elements) =>
+    elements.map((element) => {
+      const { opacity, transform } = getComputedStyle(element);
+      return { opacity, transform };
+    }),
+  );
+  expect(lines).toEqual(Array(5).fill({ opacity: "1", transform: "none" }));
 });
