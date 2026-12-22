@@ -3,15 +3,17 @@ import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 import { defineConfig, globalIgnores } from "eslint/config";
 
-// Matches w-[13px], w-(--x) and [color:red], but not variants such as aria-[current=page]:underline.
-const arbitraryValue = String.raw`/(^|[\s:-])\[[^\]]*\](?!:)|-\([^)]*\)(?!:)/`;
+// Matches w-[13px], w-(--x), bg-accent/[0.4] and [color:red], but not variants such as
+// aria-[current=page]:underline or route paths such as /posts/[slug]. \x2f is a slash,
+// which ESLint selectors can't contain.
+const arbitraryValue = String.raw`/(^|[\s:!-])\[[^\]]*\](?!:)|\x2f\[[^\]]*[\d(]|[-\x2f]\([^)]*--[^)]*\)(?!:)/`;
 
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
   prettier,
   {
-    files: ["app/**/*.tsx", "components/**/*.tsx"],
+    files: ["{app,components,lib}/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-syntax": [
         "error",

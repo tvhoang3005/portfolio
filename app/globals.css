@@ -35,7 +35,7 @@
   --radius-card: 0.75rem;
 
   --container-page: 64rem;
-  --container-prose: 42rem;
+  --container-text: 42rem;
 }
 
 @layer base {
