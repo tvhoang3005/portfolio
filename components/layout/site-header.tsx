@@ -1,0 +1,23 @@
+import NextLink from "next/link";
+import { SiteNav } from "@/components/layout/site-nav";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { siteName } from "@/lib/site";
+
+export function SiteHeader() {
+  return (
+    <header className="border-b border-border">
+      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-4 px-4 py-2 sm:px-6">
+        <NextLink
+          href="/"
+          className="inline-flex min-h-11 items-center rounded-control font-semibold"
+        >
+          {siteName}
+        </NextLink>
+        <div className="flex items-center gap-1">
+          <SiteNav />
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+  );
+}

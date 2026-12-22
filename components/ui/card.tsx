@@ -1,0 +1,9 @@
+import type { ReactNode } from "react";
+
+export function Card({ children }: { children: ReactNode }) {
+  return (
+    <article className="rounded-card border border-border bg-surface p-5 sm:p-6">
+      {children}
+    </article>
+  );
+}
