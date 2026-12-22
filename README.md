@@ -36,7 +36,7 @@ CI runs all of these on every pull request, with `format:check` instead of `form
 Durations, easings, keyframes and the stagger step are tokens in `app/globals.css`.
 
 - Use CSS and browser APIs, not an animation library. Scripts are limited to 160 KB, and Next.js and React use about 145 KB of it.
-- Animate only `transform` and `opacity`, plus `clip-path` for view transitions. Anything else can shift the layout.
+- Animate only `transform` and `opacity`, plus `clip-path` for view transitions. Hover, focus and press transitions may also change colours and `background-size`. Anything else can shift the layout.
 - Use tokens for timing. ESLint rejects raw values such as `duration-150`, `"200ms"` or `{ duration: 200 }`.
 - Keep components as Server Components unless the effect needs the browser.
 - Don't fade text with a scroll-driven animation. It stops when the visitor stops scrolling, which leaves the text faded.
@@ -48,6 +48,8 @@ Durations, easings, keyframes and the stagger step are tokens in `app/globals.cs
 | `stagger`                                                | On the parent: starts each child 70 ms after the previous one. From the eighth on, they start together |
 | `reveal`                                                 | Slides content up as it scrolls into view                                                              |
 | `draw-down`                                              | Draws a vertical line as it scrolls into view                                                          |
+| `link-underline`                                         | Draws a thicker underline on hover and keyboard focus                                                  |
+| `spotlight`                                              | Lights up the border at `--x` and `--y`, which the component sets from the mouse                       |
 | `duration-fast`, `duration-base`, `duration-slow`        | 150, 250 and 400 ms, with a `transition-*` class                                                       |
 | `ease-out`, `ease-in-out`, `ease-spring`                 | Easing, with a `transition-*` class                                                                    |
 

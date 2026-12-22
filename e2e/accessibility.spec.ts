@@ -1,5 +1,5 @@
-import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { expectAccessible } from "./axe";
 import { pages } from "./pages.mjs";
 
 const viewports = {
@@ -28,8 +28,7 @@ for (const [device, viewport] of Object.entries(viewports)) {
             ),
           );
 
-          const { violations } = await new AxeBuilder({ page }).analyze();
-          expect(violations).toEqual([]);
+          await expectAccessible(page);
         });
       }
     });

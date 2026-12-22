@@ -15,7 +15,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-4 px-4 py-2 sm:px-6">
         <NextLink
           href="/"
-          className="inline-flex min-h-11 items-center rounded-control font-semibold"
+          className="inline-flex min-h-11 items-center rounded-control font-semibold transition hover:text-accent active:scale-98"
         >
           {siteName}
         </NextLink>

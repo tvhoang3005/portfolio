@@ -24,7 +24,7 @@ export function SiteNav({ links }: SiteNavProps) {
             <NextLink
               href={href}
               aria-current={currentState(pathname, href)}
-              className="inline-flex min-h-11 items-center rounded-control px-3 text-muted underline-offset-4 hover:text-foreground aria-[current]:text-foreground aria-[current]:underline"
+              className="inline-flex min-h-11 items-center rounded-control px-3 text-muted underline-offset-4 transition hover:bg-surface hover:text-foreground active:scale-98 aria-[current]:text-foreground aria-[current]:underline"
             >
               {label}
             </NextLink>
