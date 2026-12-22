@@ -32,14 +32,19 @@ test("header navigation does not mark Home on other pages", () => {
   expect(homeNavLink()).not.toHaveAttribute("aria-current");
 });
 
-test("footer links to GitHub", () => {
+test("footer links to GitHub, LinkedIn and email", () => {
   render(<SiteFooter />);
 
   const footer = screen.getByRole("contentinfo");
-  expect(within(footer).getByRole("link", { name: "GitHub" })).toHaveAttribute(
-    "href",
-    "https://github.com/tvhoang3005",
-  );
+  const links = within(footer)
+    .getAllByRole("link")
+    .map((link) => [link.textContent, link.getAttribute("href")]);
+
+  expect(links).toEqual([
+    ["GitHub", "https://github.com/tvhoang3005"],
+    ["LinkedIn", "https://linkedin.com/in/hoang-truong-349128204"],
+    ["Email", "mailto:tvhoang3005@gmail.com"],
+  ]);
 });
 
 test("skip link targets the main content", () => {

@@ -1,7 +1,14 @@
-export const siteName = "Portfolio";
+import { profile } from "@/content/profile";
+
+export const siteName = profile.name;
 
 export const navLinks = [{ href: "/", label: "Home" }];
 
 export const footerLinks = [
   { href: "https://github.com/tvhoang3005", label: "GitHub" },
+  {
+    href: "https://linkedin.com/in/hoang-truong-349128204",
+    label: "LinkedIn",
+  },
+  { href: "mailto:tvhoang3005@gmail.com", label: "Email" },
 ];
