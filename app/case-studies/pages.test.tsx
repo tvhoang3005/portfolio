@@ -90,7 +90,9 @@ test("a single case study has no next link", async () => {
 
 test("every case study gets a page with its own metadata", async () => {
   expect(generateStaticParams()).toEqual([{ slug: "one" }, { slug: "two" }]);
-  expect(await generateMetadata(pageProps("two"))).toEqual({
+  expect(await generateMetadata(pageProps("two"))).toMatchObject({
+    alternates: { canonical: "/case-studies/two" },
+    openGraph: { type: "article", title: "Title of two" },
     title: "Title of two",
     description: "Summary of two",
   });

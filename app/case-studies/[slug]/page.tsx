@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyBody } from "@/components/case-studies/case-study-body";
 import { Link, SectionHeading, TagList } from "@/components/ui";
 import { getCaseStudies, getNextCaseStudy } from "@/lib/case-studies";
+import { pageMetadata } from "@/lib/metadata";
 import { formatPeriod } from "@/lib/period";
 
 export const dynamicParams = false;
@@ -24,7 +25,12 @@ export async function generateMetadata({
   params,
 }: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
   const { study } = await findStudy(params);
-  return { title: study.title, description: study.summary };
+  return pageMetadata({
+    title: study.title,
+    description: study.summary,
+    path: `/case-studies/${study.slug}`,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({

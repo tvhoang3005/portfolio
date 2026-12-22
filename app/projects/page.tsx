@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
 import { ProjectCard } from "@/components/projects/project-card";
 import { SectionHeading } from "@/components/ui";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 
 const description =
   "Side projects, and what is technically interesting in each.";
 
-export const metadata: Metadata = { title: "Projects", description };
+export const metadata = pageMetadata({
+  title: "Projects",
+  description,
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

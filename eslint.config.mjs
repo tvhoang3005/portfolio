@@ -14,7 +14,8 @@ export default defineConfig([
   prettier,
   {
     files: ["{app,components,lib}/**/*.{ts,tsx}"],
-    ignores: ["**/*.test.{ts,tsx}"],
+    // The image renderer can't read Tailwind tokens.
+    ignores: ["**/*.test.{ts,tsx}", "lib/og-image.tsx"],
     rules: {
       "no-restricted-syntax": [
         "error",

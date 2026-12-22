@@ -160,3 +160,19 @@ test("leaves out case studies when there are none", () => {
 
   expect(screen.queryByText(/case studies/i)).toBeNull();
 });
+
+test("describes the person to search engines", () => {
+  const script = document.querySelector('script[type="application/ld+json"]');
+
+  expect(JSON.parse(script!.textContent!)).toEqual({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Hoang Truong",
+    jobTitle: "Senior Frontend Engineer",
+    url: "https://jordantruong.vercel.app",
+    sameAs: [
+      "https://github.com/tvhoang3005",
+      "https://linkedin.com/in/hoang-truong-349128204",
+    ],
+  });
+});
