@@ -65,6 +65,8 @@ test.each([
     source().replace("start: 2024-01", "start: 2024-01\n  end: 2023-12"),
     "period.end",
   ],
+  ["a repeated item", source().replace("[React]", "[React, React]"), "stack"],
+  ["invalid YAML", source().replace("A title", "Fixing: the bug"), "line 1"],
   ["no frontmatter", "Only text.", "frontmatter"],
 ])("names the file and the problem for %s", (_, text, problem) => {
   expect(() => parseCaseStudy("broken.mdx", text)).toThrow(

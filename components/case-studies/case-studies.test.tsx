@@ -2,7 +2,7 @@ import { Blob } from "node:buffer";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
+import { beforeAll, expect, test, vi } from "vitest";
 import { CaseStudyBody } from "@/components/case-studies/case-study-body";
 import { CaseStudyCard } from "@/components/case-studies/case-study-card";
 import { parseCaseStudy } from "@/lib/case-studies";
@@ -37,6 +37,11 @@ async function renderBody(source: string) {
   return render(await CaseStudyBody({ source }));
 }
 
+// The first highlight loads the highlighter, which can take seconds on a busy machine.
+beforeAll(async () => {
+  await CaseStudyBody({ source: template.body });
+}, 30_000);
+
 test("the author template renders all sections in order", async () => {
   await renderBody(template.body);
 
@@ -67,6 +72,44 @@ test("highlights code for both themes", async () => {
   );
   expect(container.querySelector("pre")?.innerHTML).toContain("light-dark(");
 });
+
+test.each(["```", "```nolang"])(
+  "a code block opened with %s still scrolls by keyboard",
+  async (fence) => {
+    const { container } = await renderBody(body(`${fence}\nplain\n\`\`\``));
+
+    const pre = container.querySelector("pre");
+    expect(pre).toHaveAttribute("tabindex", "0");
+    expect(pre?.querySelector(".line")).toHaveTextContent("plain");
+  },
+);
+
+test("keeps list numbering and column alignment", async () => {
+  await renderBody(body("3. Third\n\n| Cost |\n| ---: |\n| High |"));
+
+  expect(screen.getByRole("list")).toHaveAttribute("start", "3");
+  expect(screen.getByRole("cell", { name: "High" })).toHaveStyle({
+    textAlign: "right",
+  });
+});
+
+test.each([
+  ["Footnotes", "Text.[^1]\n\n[^1]: Note."],
+  ["Task lists", "- [x] Done"],
+])("%s are rejected", async (name, text) => {
+  await expect(renderBody(body(text))).rejects.toThrow(name);
+});
+
+test.each(["width={8} height={4}", 'alt=" " width={8} height={4}', 'alt="A"'])(
+  "Figure with only %s is rejected",
+  async (props) => {
+    const content = await CaseStudyBody({
+      source: body(`<Figure src="/a.svg" ${props} />`),
+    });
+
+    expect(() => render(content)).toThrow(/needs alt, width and height/);
+  },
+);
 
 test("Figure shows an image with alt text, size and caption", async () => {
   await renderBody(

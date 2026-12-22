@@ -3,6 +3,7 @@ import rehypeShiki, { type RehypeShikiOptions } from "@shikijs/rehype";
 import type { PhrasingContent, Root } from "mdast";
 import * as runtime from "react/jsx-runtime";
 import remarkGfm from "remark-gfm";
+import { visit } from "unist-util-visit";
 import { mdxComponents } from "@/components/case-studies/mdx-components";
 
 const SECTIONS = [
@@ -17,6 +18,10 @@ const SECTIONS = [
 const highlighting: RehypeShikiOptions = {
   themes: { light: "github-light-default", dark: "github-dark-default" },
   defaultColor: "light-dark()",
+  defaultLanguage: "text",
+  fallbackLanguage: "text",
+  // Load only the languages in use instead of all of them.
+  lazy: true,
 };
 
 function plainText(nodes: PhrasingContent[]): string {
@@ -45,15 +50,29 @@ function requireSections() {
   };
 }
 
+/** Remark plugin: these have no accessible design yet. */
+function rejectUnsupported() {
+  return (tree: Root) => {
+    visit(tree, (node) => {
+      if (node.type === "footnoteReference") {
+        throw new Error("Footnotes are not supported in case studies");
+      }
+      if (node.type === "listItem" && typeof node.checked === "boolean") {
+        throw new Error("Task lists are not supported in case studies");
+      }
+    });
+  };
+}
+
 export async function CaseStudyBody({ source }: { source: string }) {
   const { default: Content } = await evaluate(source, {
     ...runtime,
-    remarkPlugins: [remarkGfm, requireSections],
+    remarkPlugins: [remarkGfm, requireSections, rejectUnsupported],
     rehypePlugins: [[rehypeShiki, highlighting]],
   });
 
   return (
-    <div className="flex max-w-text flex-col gap-5">
+    <div className="flex max-w-text flex-col gap-5 wrap-break-word">
       <Content components={mdxComponents} />
     </div>
   );

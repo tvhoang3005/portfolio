@@ -11,6 +11,11 @@ type FigureProps = {
 };
 
 function Figure({ src, alt, width, height, caption }: FigureProps) {
+  // MDX is not type-checked, so mistakes have to fail the build here.
+  if (!alt?.trim() || !width || !height) {
+    throw new Error(`<Figure src="${src}"> needs alt, width and height`);
+  }
+
   return (
     <figure className="flex flex-col gap-3">
       <Image
@@ -43,12 +48,18 @@ export const mdxComponents: MDXComponents = {
     </div>
   ),
   h3: ({ children }) => <SectionHeading level={3}>{children}</SectionHeading>,
-  a: ({ href = "", children }) => <Link href={href}>{children}</Link>,
+  a: ({ href = "", title, children }) => (
+    <Link href={href} title={title}>
+      {children}
+    </Link>
+  ),
   ul: ({ children }) => (
     <ul className="flex list-disc flex-col gap-2 pl-5">{children}</ul>
   ),
-  ol: ({ children }) => (
-    <ol className="flex list-decimal flex-col gap-2 pl-5">{children}</ol>
+  ol: ({ start, children }) => (
+    <ol start={start} className="flex list-decimal flex-col gap-2 pl-5">
+      {children}
+    </ol>
   ),
   blockquote: ({ children }) => (
     <blockquote className="border-l-2 border-accent pl-4 text-muted">
@@ -58,6 +69,7 @@ export const mdxComponents: MDXComponents = {
   pre: (props) => (
     <pre
       {...props}
+      tabIndex={0}
       className="overflow-x-auto rounded-card border border-border p-4"
     />
   ),
@@ -66,7 +78,7 @@ export const mdxComponents: MDXComponents = {
   ),
   table: ({ children }) => (
     <div
-      role="region"
+      role="group"
       aria-label="Table"
       tabIndex={0}
       className="overflow-x-auto"
@@ -74,12 +86,14 @@ export const mdxComponents: MDXComponents = {
       <table className="w-full text-left">{children}</table>
     </div>
   ),
-  th: ({ children }) => (
-    <th className="border-b border-border py-2 pr-4 font-semibold">
+  th: ({ children, ...props }) => (
+    <th {...props} className="border-b border-border py-2 pr-4 font-semibold">
       {children}
     </th>
   ),
-  td: ({ children }) => (
-    <td className="border-b border-border py-2 pr-4">{children}</td>
+  td: ({ children, ...props }) => (
+    <td {...props} className="border-b border-border py-2 pr-4">
+      {children}
+    </td>
   ),
 };
