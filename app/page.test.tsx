@@ -4,7 +4,6 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import HomePage from "@/app/page";
 import { jobs } from "@/content/profile";
-import { projects as allProjects } from "@/content/projects";
 import type { CaseStudy } from "@/lib/case-studies";
 
 const getCaseStudies = vi.hoisted(() => vi.fn<() => CaseStudy[]>());
@@ -97,31 +96,6 @@ test("groups skills by area", () => {
   ]);
 });
 
-test("describes every featured project and links to its source", () => {
-  const projects = region("Featured projects").getAllByRole("article");
-
-  expect(projects).toHaveLength(4);
-  for (const [index, project] of projects.entries()) {
-    const { summary, stack } = allProjects[index];
-    expect(within(project).getByText(summary)).toBeInTheDocument();
-    expect(
-      within(project)
-        .getAllByRole("listitem")
-        .map((item) => item.textContent),
-    ).toEqual(stack);
-    expect(within(project).getByRole("link")).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^https:\/\/github\.com\/tvhoang3005\//),
-    );
-  }
-});
-
-test("leads to the projects page", () => {
-  expect(
-    screen.getByRole("link", { name: "See all projects" }),
-  ).toHaveAttribute("href", "/projects");
-});
-
 test("features the four newest case studies", () => {
   const section = region("Case studies");
   const links = section
@@ -144,13 +118,7 @@ test("shows its sections in order", () => {
     screen
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent),
-  ).toEqual([
-    "About",
-    "Experience",
-    "Case studies",
-    "Featured projects",
-    "Skills",
-  ]);
+  ).toEqual(["About", "Experience", "Case studies", "Skills"]);
 });
 
 test("leaves out case studies when there are none", () => {
