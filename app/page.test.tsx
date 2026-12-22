@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import HomePage from "@/app/page";
-import { jobs } from "@/content/profile";
+import { about, jobs } from "@/content/profile";
 import type { CaseStudy } from "@/lib/case-studies";
 
 const getCaseStudies = vi.hoisted(() => vi.fn<() => CaseStudy[]>());
@@ -14,6 +14,11 @@ function study(slug: string): CaseStudy {
     slug,
     title: `Title of ${slug}`,
     summary: `Summary of ${slug}`,
+    overview: {
+      problem: `Problem of ${slug}`,
+      approach: `Approach of ${slug}`,
+      result: `Result of ${slug}`,
+    },
     role: "Frontend engineer",
     period: { start: "2024-01" },
     stack: ["React"],
@@ -36,9 +41,10 @@ test("introduces the person, role and location", () => {
   expect(
     screen.getByRole("heading", { level: 1, name: "Hoang Truong" }),
   ).toBeInTheDocument();
-  expect(screen.getByText("Senior Frontend Engineer")).toBeInTheDocument();
-  expect(screen.getByText("Ho Chi Minh City, Vietnam")).toBeInTheDocument();
-  expect(screen.getByRole("region", { name: "About" })).toBeInTheDocument();
+  expect(
+    screen.getByText("Senior Frontend Engineer in Ho Chi Minh City, Vietnam"),
+  ).toBeInTheDocument();
+  expect(region("Experience").getByText(about[0])).toBeInTheDocument();
 });
 
 test("offers a CV that exists in public/", () => {
@@ -98,9 +104,11 @@ test("groups skills by area", () => {
 
 test("features the four newest case studies", () => {
   const section = region("Case studies");
+  // Closed rows hide their link until they are opened.
+  document.querySelectorAll("details").forEach((row) => (row.open = true));
   const links = section
-    .getAllByRole("heading", { level: 3 })
-    .map((heading) => within(heading).getByRole("link").getAttribute("href"));
+    .getAllByRole("link", { name: /^Read the full case study: Title of/ })
+    .map((link) => link.getAttribute("href"));
 
   expect(links).toEqual([
     "/case-studies/a",
@@ -113,12 +121,24 @@ test("features the four newest case studies", () => {
   ).toHaveAttribute("href", "/case-studies");
 });
 
+test("shows each case study's overview, with only the first one open", () => {
+  const rows = [...document.querySelectorAll("details")];
+
+  expect(rows.map((row) => row.open)).toEqual([true, false, false, false]);
+  expect(new Set(rows.map((row) => row.getAttribute("name")))).toEqual(
+    new Set(["case-studies"]),
+  );
+  for (const text of ["Problem of b", "Approach of b", "Result of b"]) {
+    expect(rows[1]).toHaveTextContent(text);
+  }
+});
+
 test("shows its sections in order", () => {
   expect(
     screen
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent),
-  ).toEqual(["About", "Experience", "Case studies", "Skills"]);
+  ).toEqual(["Experience", "Skills", "Case studies"]);
 });
 
 test("leaves out case studies when there are none", () => {
@@ -126,7 +146,7 @@ test("leaves out case studies when there are none", () => {
   getCaseStudies.mockReturnValue([]);
   render(<HomePage />);
 
-  expect(screen.queryByText(/case studies/i)).toBeNull();
+  expect(screen.queryByText(/case stud/i)).toBeNull();
 });
 
 test("describes the person to search engines", () => {

@@ -15,41 +15,64 @@ beforeEach(() => {
   stubSystemTheme("light");
 });
 
-function homeNavLink() {
+function navLinks() {
   const nav = screen.getByRole("navigation", { name: "Main" });
-  return within(nav).getByRole("link", { name: "Home" });
+  return within(nav)
+    .getAllByRole("link")
+    .map((link) => [link.textContent, link.getAttribute("href")]);
 }
 
-test("header navigation marks the current page", () => {
+test("the home page's header links to its sections", () => {
+  getCaseStudies.mockReturnValue([{}]);
   render(<SiteHeader />);
 
   expect(screen.getByRole("banner")).toBeInTheDocument();
-  expect(homeNavLink()).toHaveAttribute("aria-current", "page");
+  expect(navLinks()).toEqual([
+    ["Experience", "#experience"],
+    ["Skills", "#skills"],
+    ["Case studies", "/case-studies"],
+  ]);
 });
 
-test("header navigation does not mark Home on other pages", () => {
+test("other pages' header links home by name", () => {
+  getCaseStudies.mockReturnValue([{}]);
   pathname.value = "/elsewhere";
   render(<SiteHeader />);
 
-  expect(homeNavLink()).not.toHaveAttribute("aria-current");
+  expect(navLinks()).toEqual([
+    ["Hoang Truong", "/"],
+    ["Case studies", "/case-studies"],
+  ]);
+  for (const link of screen.getAllByRole("link")) {
+    expect(link).not.toHaveAttribute("aria-current");
+  }
+});
+
+test.each([
+  ["/case-studies", "page"],
+  ["/case-studies/a-study", "true"],
+])("on %s, Case studies is marked as current: %s", (path, current) => {
+  getCaseStudies.mockReturnValue([{}]);
+  pathname.value = path;
+  render(<SiteHeader />);
+
+  expect(screen.getByRole("link", { name: "Case studies" })).toHaveAttribute(
+    "aria-current",
+    current,
+  );
+  expect(
+    screen.getByRole("link", { name: "Hoang Truong" }),
+  ).not.toHaveAttribute("aria-current");
 });
 
 test("header navigation lists case studies only when there are some", () => {
   getCaseStudies.mockReturnValue([]);
-  const { unmount } = render(<SiteHeader />);
-  expect(screen.queryByRole("link", { name: "Case studies" })).toBeNull();
-  unmount();
-
-  getCaseStudies.mockReturnValue([{}]);
-  pathname.value = "/case-studies/a-study";
   render(<SiteHeader />);
-  const link = screen.getByRole("link", { name: "Case studies" });
-  expect(link).toHaveAttribute("href", "/case-studies");
-  expect(link).toHaveAttribute("aria-current", "true");
-  expect(homeNavLink()).not.toHaveAttribute("aria-current");
+
+  expect(screen.queryByRole("link", { name: "Case studies" })).toBeNull();
 });
 
-test("footer links to GitHub, LinkedIn and email", () => {
+test("footer links to email, GitHub, LinkedIn and the CV", () => {
   render(<SiteFooter />);
 
   const footer = screen.getByRole("contentinfo");
@@ -58,9 +81,10 @@ test("footer links to GitHub, LinkedIn and email", () => {
     .map((link) => [link.textContent, link.getAttribute("href")]);
 
   expect(links).toEqual([
+    ["tvhoang3005@gmail.com", "mailto:tvhoang3005@gmail.com"],
     ["GitHub", "https://github.com/tvhoang3005"],
     ["LinkedIn", "https://linkedin.com/in/hoang-truong-349128204"],
-    ["Email", "mailto:tvhoang3005@gmail.com"],
+    ["Download CV (PDF)", "/hoang-truong-cv.pdf"],
   ]);
 });
 

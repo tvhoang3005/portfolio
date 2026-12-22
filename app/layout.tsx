@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
 import { profile } from "@/content/profile";
-import { geist } from "@/lib/font";
+import { fontVariables } from "@/lib/font";
 import { homeTitle, siteName, siteUrl } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -23,18 +23,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The theme script can add data-theme before React hydrates.
-    <html lang="en" className={geist.variable} suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <SiteHeader />
-        <main
-          id="main"
-          tabIndex={-1}
-          className="mx-auto w-full max-w-page grow px-4 py-12 sm:px-6 sm:py-20"
-        >
+        {/* Each page sets its own width with Container, so bands can fill the screen. */}
+        <main id="main" tabIndex={-1} className="grow">
           {children}
         </main>
         <SiteFooter />

@@ -62,6 +62,16 @@ test.each([
   );
 });
 
+test("each section keeps its heading and content together", async () => {
+  const { container } = await renderBody(body("The context."));
+
+  const groups = [...container.querySelectorAll("section")];
+  expect(groups.map((group) => group.firstElementChild?.textContent)).toEqual(
+    sections,
+  );
+  expect(groups[0]).toHaveTextContent("The context.");
+});
+
 test("highlights code for both themes", async () => {
   const { container } = await renderBody(
     body("```ts\nconst answer = 42;\n```"),

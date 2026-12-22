@@ -21,6 +21,11 @@ function study(slug: string): CaseStudy {
     slug,
     title: `Title of ${slug}`,
     summary: `Summary of ${slug}`,
+    overview: {
+      problem: `Problem of ${slug}`,
+      approach: `Approach of ${slug}`,
+      result: `Result of ${slug}`,
+    },
     role: "Frontend engineer",
     period: { start: "2024-01", end: "2024-06" },
     stack: ["React"],
@@ -79,6 +84,22 @@ test("a case study page shows its details, body and next link", async () => {
     "href",
     "/case-studies/two",
   );
+});
+
+test("a case study shows its steps in order when it has some", async () => {
+  getCaseStudies.mockReturnValue([
+    { ...study("one"), steps: ["Map", "Move"] },
+    study("two"),
+  ]);
+  const { unmount } = render(await CaseStudyPage(pageProps("one")));
+  const steps = within(screen.getByRole("list", { name: "Steps" }));
+  expect(
+    steps.getAllByRole("listitem").map((item) => item.textContent),
+  ).toEqual(["1Map", "2Move"]);
+  unmount();
+
+  render(await CaseStudyPage(pageProps("two")));
+  expect(screen.queryByRole("list", { name: "Steps" })).toBeNull();
 });
 
 test("a single case study has no next link", async () => {

@@ -31,6 +31,13 @@ CI runs all of these on every pull request, with `format:check` instead of `form
 - `lib/`: shared helpers
 - `public/`: static files
 
+## Layout and colour
+
+- Wrap page content in `Container`, which sets the maximum width and side padding. Coloured bands go outside it, so they fill the screen.
+- Add `focus-ring-current` to a coloured band, because the accent focus ring doesn't show there.
+- Each job in `content/profile.ts` has a `tone`, its colour in the career calendar.
+- The home page shows each case study's `overview` from its frontmatter. `steps` is optional and shows under the title on the case study's page.
+
 ## Motion
 
 Durations, easings, keyframes and the stagger step are tokens in `app/globals.css`.
@@ -47,13 +54,12 @@ Durations, easings, keyframes and the stagger step are tokens in `app/globals.cs
 | `animate-fade-up`, `animate-fade-in`, `animate-scale-in` | Entrance animations                                                                                    |
 | `stagger`                                                | On the parent: starts each child 70 ms after the previous one. From the eighth on, they start together |
 | `reveal`                                                 | Slides content up as it scrolls into view                                                              |
-| `draw-down`                                              | Draws a vertical line as it scrolls into view                                                          |
 | `link-underline`                                         | Draws a thicker underline on hover and keyboard focus                                                  |
 | `spotlight`                                              | Lights up the border at `--x` and `--y`, which the component sets from the mouse                       |
 | `duration-fast`, `duration-base`, `duration-slow`        | 150, 250 and 400 ms, with a `transition-*` class                                                       |
 | `ease-out`, `ease-in-out`, `ease-spring`                 | Easing, with a `transition-*` class                                                                    |
 
-`reveal` and `draw-down` follow the scroll position, so durations and `stagger` don't affect them. Browsers without scroll-driven animations show the final state.
+`reveal` follows the scroll position, so durations and `stagger` don't affect it. Browsers without scroll-driven animations show the final state.
 
 ```tsx
 <ul className="stagger">

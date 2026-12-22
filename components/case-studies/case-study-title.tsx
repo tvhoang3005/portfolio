@@ -9,7 +9,7 @@ type CaseStudyTitleProps = {
 export function CaseStudyTitle({ slug, children }: CaseStudyTitleProps) {
   return (
     <ViewTransition name={`case-study-${slug}`} share="auto" default="none">
-      <div className="w-fit">{children}</div>
+      <div className="w-fit min-w-0">{children}</div>
     </ViewTransition>
   );
 }

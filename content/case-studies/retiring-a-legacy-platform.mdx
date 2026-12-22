@@ -1,11 +1,20 @@
 ---
 title: "Retiring a legacy platform without breaking users"
 summary: Four enrolment and verification flows still ran on a legacy platform. I moved them to the current stack, then deleted the old code.
+overview:
+  problem: Four enrolment and verification flows still ran on a legacy platform. As long as one flow depended on it, nobody could switch it off.
+  approach: I moved the flows to the current stack and deleted the old code only after that. The old path was the safety net, so it went last.
+  result: All four flows run on the current stack, and the old code is gone. There is one place to change, test and fix them.
 role: Senior Frontend Developer
 period:
   start: 2024-06
 stack: [TypeScript, React, Remix]
 tags: [Migration, Legacy code]
+steps:
+  - Map the flow
+  - Build it on the current stack
+  - Move users while the old path still works
+  - Delete the old code
 ---
 
 ## Context

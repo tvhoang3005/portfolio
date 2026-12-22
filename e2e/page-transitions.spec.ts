@@ -71,6 +71,12 @@ const forward = (page: Page) => page.evaluate(() => history.forward());
 const open = (page: Page, path: string) =>
   page.goto(path, { waitUntil: "networkidle" });
 const card = (page: Page) => page.locator(`main a[href="${detail}"]`);
+/** The title a visitor sees for the case study on the home page or the index. */
+const listedTitle = async (page: Page) =>
+  (await page
+    .locator(`main :is(details, article):has(a[href="${detail}"])`)
+    .getByRole("heading")
+    .textContent())!;
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 const scrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
 
@@ -81,7 +87,7 @@ for (const start of ["/", "/case-studies"]) {
     const errors: string[] = [];
     page.on("pageerror", ({ message }) => errors.push(message));
     await open(page, start);
-    const title = (await card(page).textContent())!;
+    const title = await listedTitle(page);
     await card(page).scrollIntoViewIfNeeded();
     const cardScroll = await scrollY(page);
 
@@ -144,7 +150,7 @@ test("a click during the animation still works", async ({ page }) => {
   expect(await pausedDuring(page, () => card(page).click())).not.toBeNull();
 
   const { x, y, width, height } = (await page
-    .getByRole("link", { name: "Home" })
+    .getByRole("link", { name: "Hoang Truong" })
     .boundingBox())!;
   await page.mouse.click(x + width / 2, y + height / 2);
   await finishTransition(page);
@@ -208,7 +214,7 @@ test("quick Back presses don't change the entry from the skip link", async ({
   await expect(page).toHaveURL("/case-studies#main");
   await card(page).click();
   await expect(page).toHaveURL(detail);
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "Hoang Truong" }).click();
   await expect(page).toHaveURL("/");
   await page.waitForTimeout(600);
 
@@ -242,7 +248,7 @@ for (const missing of ["startViewTransition", "navigation"]) {
       if (name === "startViewTransition") CSS.supports = () => false;
     }, missing);
     await open(page, "/");
-    const title = (await card(page).textContent())!;
+    const title = await listedTitle(page);
     await card(page).scrollIntoViewIfNeeded();
     const cardScroll = await scrollY(page);
     expect(cardScroll).toBeGreaterThan(0);
