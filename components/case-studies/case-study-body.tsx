@@ -1,5 +1,11 @@
 import { evaluate } from "@mdx-js/mdx";
 import rehypeShiki, { type RehypeShikiOptions } from "@shikijs/rehype";
+import type {
+  Element,
+  ElementContent,
+  Root as HtmlRoot,
+  RootContent,
+} from "hast";
 import type { PhrasingContent, Root } from "mdast";
 import * as runtime from "react/jsx-runtime";
 import remarkGfm from "remark-gfm";
@@ -64,15 +70,56 @@ function rejectUnsupported() {
   };
 }
 
+/** Rehype plugin: puts each section's heading beside its content on wide screens. */
+function groupSections() {
+  return (tree: HtmlRoot) => {
+    const sections: Element[] = [];
+    const beforeSections: RootContent[] = [];
+    let content: RootContent[] = beforeSections;
+
+    for (const node of tree.children) {
+      if (node.type === "element" && node.tagName === "h2") {
+        content = [];
+        sections.push({
+          type: "element",
+          tagName: "section",
+          properties: {
+            className: ["grid gap-x-14 gap-y-4 pt-12 lg:grid-cols-3 lg:pt-20"],
+          },
+          children: [
+            node,
+            {
+              type: "element",
+              tagName: "div",
+              properties: {
+                className: [
+                  "flex max-w-text min-w-0 flex-col gap-5 lg:col-span-2",
+                ],
+              },
+              children: content as ElementContent[],
+            },
+          ],
+        });
+      } else if (node.type === "mdxjsEsm") {
+        // MDX only allows imports and exports at the top level.
+        beforeSections.push(node);
+      } else {
+        content.push(node);
+      }
+    }
+    tree.children = [...beforeSections, ...sections];
+  };
+}
+
 export async function CaseStudyBody({ source }: { source: string }) {
   const { default: Content } = await evaluate(source, {
     ...runtime,
     remarkPlugins: [remarkGfm, requireSections, rejectUnsupported],
-    rehypePlugins: [[rehypeShiki, highlighting]],
+    rehypePlugins: [[rehypeShiki, highlighting], groupSections],
   });
 
   return (
-    <div className="flex max-w-text flex-col gap-5 wrap-break-word">
+    <div className="wrap-break-word">
       <Content components={mdxComponents} />
     </div>
   );

@@ -1,5 +1,4 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { jobs as profileJobs } from "@/content/profile";
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -23,15 +22,14 @@ const scrollToEdge = (locator: Locator, offset: number) =>
     );
   }, offset);
 
-const readTransform = (locator: Locator, pseudo?: string) =>
-  locator.evaluate((element, name) => {
-    const { transform, opacity } = getComputedStyle(element, name);
-    const matrix = new DOMMatrix(transform);
-    return { y: Math.round(matrix.f), scaleY: matrix.d, opacity };
-  }, pseudo);
+const readTransform = (locator: Locator) =>
+  locator.evaluate((element) => {
+    const { transform, opacity } = getComputedStyle(element);
+    return { y: Math.round(new DOMMatrix(transform).f), opacity };
+  });
 
 const sectionContent = (page: Page) =>
-  page.getByRole("region", { name: "Skills" }).locator("> div");
+  page.getByRole("region", { name: "Skills" }).locator("> div > div");
 
 for (const [name, target] of [
   ["a section", sectionContent],
@@ -58,79 +56,17 @@ test("the first job moves only with its section", async ({ page }) => {
   expect((await readTransform(jobs(page).first())).y).toBe(0);
 });
 
-test("the timeline draws as the list scrolls", async ({ page }) => {
-  await page.goto("/");
-  const list = page
-    .getByRole("region", { name: "Experience" })
-    .locator("ol")
-    .first();
-  const height = await list.evaluate((element) => element.clientHeight);
-  const drawn = async () => (await readTransform(list, "::after")).scaleY;
-
-  await scrollToEdge(list, 0);
-  expect(await drawn()).toBe(0);
-
-  await scrollToEdge(list, 800 * 0.35 + height / 2);
-  expect(await drawn()).toBeCloseTo(0.5, 1);
-
-  await scrollToEdge(list, 800 * 0.35 + height);
-  expect(await drawn()).toBe(1);
-});
-
 test("everything is in place with prefers-reduced-motion: reduce", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const still = { y: 0, scaleY: 1, opacity: "1" };
+  const still = { y: 0, opacity: "1" };
 
   for (const element of [sectionContent(page), jobs(page).nth(1)]) {
     await scrollToEdge(element, 0);
     expect(await readTransform(element)).toEqual(still);
   }
-  const list = page.getByRole("region", { name: "Experience" }).locator("ol");
-  await scrollToEdge(list.first(), 0);
-  expect(await readTransform(list.first(), "::after")).toEqual(still);
-});
-
-test("the timeline shows its full line and a dot per job before it draws", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const list = page
-    .getByRole("region", { name: "Experience" })
-    .locator("ol")
-    .first();
-  await scrollToEdge(list, 0);
-
-  const box = (locator: Locator) =>
-    locator.evaluateAll((elements) =>
-      elements.map((element) => {
-        const style = getComputedStyle(element, "::before");
-        return {
-          width: Math.round(parseFloat(style.width)),
-          height: Math.round(parseFloat(style.height)),
-          left: parseFloat(style.borderLeftWidth),
-          transform: style.transform,
-        };
-      }),
-    );
-
-  const [line] = await box(list);
-  const listHeight = await list.evaluate((element) => element.clientHeight);
-  expect(line).toMatchObject({ left: 2, transform: "none" });
-  expect(line.height).toBeGreaterThan(listHeight - 20);
-
-  const dots = await box(jobs(page));
-  expect(dots).toHaveLength(profileJobs.length);
-  expect(dots).toEqual(
-    profileJobs.map(() => ({
-      width: 12,
-      height: 12,
-      left: 6,
-      transform: "none",
-    })),
-  );
 });
 
 test("scroll-driven styles apply only in browsers that support them", async ({
@@ -157,6 +93,6 @@ test("scroll-driven styles apply only in browsers that support them", async ({
     );
   });
 
-  expect(guarded.length).toBeGreaterThanOrEqual(2);
+  expect(guarded.length).toBeGreaterThanOrEqual(1);
   expect(guarded).not.toContain(false);
 });

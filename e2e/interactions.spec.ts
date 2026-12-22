@@ -31,7 +31,7 @@ const look = (locator: Locator, pseudo?: string) =>
 
 const card = (page: Page) => page.getByRole("article").first();
 const cvButton = (page: Page) =>
-  page.getByRole("link", { name: "Download CV (PDF)" });
+  page.getByRole("main").getByRole("link", { name: "Download CV (PDF)" });
 
 test("a card lifts and gets a stronger border on hover and on focus inside", async ({
   page,
@@ -171,12 +171,14 @@ test("hover changes are animated", async ({ page }) => {
   expect(await properties(cvButton(page))).toEqual(
     expect.arrayContaining(["background-color", "scale"]),
   );
-  expect(await properties(card(page))).toEqual(
-    expect.arrayContaining(["border-color", "translate"]),
-  );
   expect(
     await properties(page.getByRole("link", { name: "See all case studies" })),
   ).toContain("background-size");
+
+  await page.goto("/case-studies");
+  expect(await properties(card(page))).toEqual(
+    expect.arrayContaining(["border-color", "translate"]),
+  );
 });
 
 test("a link's thick underline continues across lines", async ({ page }) => {
@@ -206,6 +208,48 @@ test("a link still reacts in high-contrast mode", async ({ page }) => {
   await link.hover();
   await expect(link).toHaveCSS("text-decoration-thickness", "2px");
 });
+
+test("opening a case study closes the one before it", async ({ page }) => {
+  await page.goto("/");
+  const rows = page.locator("details");
+  const open = () =>
+    rows.evaluateAll((elements) =>
+      elements.map((element) => (element as HTMLDetailsElement).open),
+    );
+  expect(await open()).toEqual([true, false, false, false]);
+
+  await rows.nth(2).locator("summary").click();
+  expect(await open()).toEqual([false, false, true, false]);
+  await expect(rows.nth(2).getByRole("link")).toBeVisible();
+
+  await rows.nth(1).locator("summary").focus();
+  await page.keyboard.press("Enter");
+  expect(await open()).toEqual([false, true, false, false]);
+});
+
+test("the header links scroll to their sections", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["Experience", "Skills"]) {
+    await page.getByRole("banner").getByRole("link", { name }).click();
+    await expect(page.getByRole("region", { name })).toBeInViewport();
+    await expect(page).toHaveURL(`/#${name.toLowerCase()}`);
+  }
+});
+
+for (const width of [320, 360, 768, 1280]) {
+  test(`nothing is wider than a ${width}px screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of [...pages, "/not-a-page"]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(overflow, path).toBe(0);
+    }
+  });
+}
 
 const caseStudy = pages.find((path) => path.startsWith("/case-studies/"));
 if (!caseStudy) throw new Error("The sitemap lists no case study");

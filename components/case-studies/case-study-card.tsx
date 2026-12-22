@@ -2,16 +2,11 @@ import { CaseStudyTitle } from "@/components/case-studies/case-study-title";
 import { Card, Link, SectionHeading, TagList } from "@/components/ui";
 import type { CaseStudy } from "@/lib/case-studies";
 
-type CaseStudyCardProps = {
-  study: CaseStudy;
-  headingLevel?: 2 | 3;
-};
-
-export function CaseStudyCard({ study, headingLevel = 2 }: CaseStudyCardProps) {
+export function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
     <Card>
       <CaseStudyTitle slug={study.slug}>
-        <SectionHeading level={headingLevel}>
+        <SectionHeading level={2} size={4}>
           <Link href={`/case-studies/${study.slug}`}>{study.title}</Link>
         </SectionHeading>
       </CaseStudyTitle>

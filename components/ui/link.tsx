@@ -6,7 +6,7 @@ type LinkProps = Omit<ComponentProps<typeof NextLink>, "className" | "style">;
 export function Link(props: LinkProps) {
   return (
     <NextLink
-      className="link-underline text-accent focus-visible:rounded-control active:text-accent-strong"
+      className="link-underline focus-visible:rounded-control active:opacity-80"
       {...props}
     />
   );

@@ -1,8 +1,10 @@
 import type { Period } from "@/lib/period";
 
-type Job = Period & {
+export type Job = Period & {
   company: string;
   role: string;
+  /** Its colour in the calendar and behind its text. */
+  tone: "violet" | "rose" | "amber";
   highlights: string[];
 };
 
@@ -24,6 +26,7 @@ export const jobs: Job[] = [
   {
     company: "hipages Group",
     role: "Senior Frontend Developer",
+    tone: "violet",
     start: "2024-06",
     highlights: [
       "Own the Partnerships domain of an Australian online marketplace, across the React/Remix web platform, the React Native app and internal admin tools.",
@@ -34,6 +37,7 @@ export const jobs: Job[] = [
   {
     company: "Persol Tech Studio",
     role: "Senior Frontend Developer",
+    tone: "rose",
     start: "2022-10",
     end: "2024-06",
     highlights: [
@@ -45,6 +49,7 @@ export const jobs: Job[] = [
   {
     company: "WeAI Education & Technology",
     role: "Frontend Developer",
+    tone: "amber",
     start: "2019-01",
     end: "2022-10",
     highlights: [

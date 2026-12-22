@@ -22,6 +22,10 @@ function source(start = "2024-01", body = "Some words here.") {
   return `---
 title: A title
 summary: A summary
+overview:
+  problem: A problem
+  approach: An approach
+  result: A result
 role: Frontend engineer
 period:
   start: ${start}
@@ -38,6 +42,11 @@ test("reads the frontmatter, slug and body", () => {
     slug: "my-study",
     title: "A title",
     summary: "A summary",
+    overview: {
+      problem: "A problem",
+      approach: "An approach",
+      result: "A result",
+    },
     role: "Frontend engineer",
     period: { start: "2024-01" },
     stack: ["React"],
@@ -57,6 +66,11 @@ test("estimates reading time from the number of words", () => {
 
 test.each([
   ["a missing field", source().replace("title: A title\n", ""), "title"],
+  [
+    "an incomplete overview",
+    source().replace("  result: A result\n", ""),
+    "overview.result",
+  ],
   ["a misspelled field", source().replace("tags:", "tagz:"), "tagz"],
   ["an impossible month", source("2024-13"), "period.start"],
   ["an empty list", source().replace("[React]", "[]"), "stack"],

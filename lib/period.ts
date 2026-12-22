@@ -13,7 +13,7 @@ const monthFormat = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-function formatMonth(month: YearMonth) {
+export function formatMonth(month: YearMonth) {
   return monthFormat.format(new Date(month));
 }
 

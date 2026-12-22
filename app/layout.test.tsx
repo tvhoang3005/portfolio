@@ -3,7 +3,10 @@ import { afterEach, expect, test, vi } from "vitest";
 import RootLayout from "@/app/layout";
 
 // Next.js replaces this import at build time, so it does not work in Vitest.
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "geist" }) }));
+vi.mock("next/font/google", () => ({
+  Red_Hat_Display: () => ({ variable: "display" }),
+  Red_Hat_Text: () => ({ variable: "text" }),
+}));
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 vi.mock("@vercel/analytics/next", () => ({
@@ -12,7 +15,7 @@ vi.mock("@vercel/analytics/next", () => ({
 
 afterEach(() => vi.unstubAllEnvs());
 
-test("wraps the page in one focusable main with a maximum width", () => {
+test("wraps the page in one focusable main", () => {
   const html = renderToStaticMarkup(
     <RootLayout>
       <p>Page content</p>
@@ -25,7 +28,6 @@ test("wraps the page in one focusable main with a maximum width", () => {
   expect(mains).toHaveLength(1);
   expect(mains[0]).toHaveAttribute("id", "main");
   expect(mains[0]).toHaveAttribute("tabindex", "-1");
-  expect(mains[0]).toHaveClass("max-w-page");
   expect(mains[0]).toHaveTextContent("Page content");
 });
 

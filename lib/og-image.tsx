@@ -7,10 +7,10 @@ export const ogImageType = "image/png";
 
 // The dark theme's values from app/globals.css, which this renderer can't read.
 const colors = {
-  background: "#0b0d10",
-  foreground: "#eceef1",
-  muted: "#a3aab5",
-  accent: "#8ab4ff",
+  background: "#1d1140",
+  foreground: "#f5f2ff",
+  muted: "#c0b6e0",
+  accent: "#ffbe1a",
 };
 
 type OgImageProps = {

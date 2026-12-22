@@ -22,6 +22,8 @@ const yearMonth = z.custom<YearMonth>(
 const frontmatterSchema = z.strictObject({
   title: text,
   summary: text,
+  /** The whole story in three short parts, for the home page. */
+  overview: z.strictObject({ problem: text, approach: text, result: text }),
   role: text,
   period: z
     .strictObject({ start: yearMonth, end: yearMonth.optional() })
@@ -31,6 +33,8 @@ const frontmatterSchema = z.strictObject({
     }),
   stack: uniqueTexts,
   tags: uniqueTexts,
+  /** The approach as steps in order, when it has a clear order. */
+  steps: uniqueTexts.optional(),
 });
 
 export type CaseStudy = z.infer<typeof frontmatterSchema> & {

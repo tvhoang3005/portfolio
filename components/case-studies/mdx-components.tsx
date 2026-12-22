@@ -43,11 +43,17 @@ export const mdxComponents: MDXComponents = {
   Figure,
   img: MarkdownImage,
   h2: ({ children }) => (
-    <div className="pt-6">
-      <SectionHeading level={2}>{children}</SectionHeading>
+    <SectionHeading level={2} size={4}>
+      {children}
+    </SectionHeading>
+  ),
+  h3: ({ children }) => (
+    <div className="pt-3">
+      <SectionHeading level={3} size={5}>
+        {children}
+      </SectionHeading>
     </div>
   ),
-  h3: ({ children }) => <SectionHeading level={3}>{children}</SectionHeading>,
   a: ({ href = "", title, children }) => (
     <Link href={href} title={title}>
       {children}
@@ -70,7 +76,7 @@ export const mdxComponents: MDXComponents = {
     <pre
       {...props}
       tabIndex={0}
-      className="overflow-x-auto rounded-card border border-border p-4"
+      className="overflow-x-auto rounded-card border border-border p-5"
     />
   ),
   code: ({ children }) => (

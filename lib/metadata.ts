@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { profile } from "@/content/profile";
-import { footerLinks, siteName, siteUrl } from "@/lib/site";
+import { profileLinks, siteName, siteUrl } from "@/lib/site";
 
 type PageMetadata = {
   title: string;
@@ -37,7 +37,5 @@ export const personJsonLd = {
   name: profile.name,
   jobTitle: profile.role,
   url: siteUrl,
-  sameAs: footerLinks
-    .map(({ href }) => href)
-    .filter((href) => href.startsWith("https://")),
+  sameAs: profileLinks.map(({ href }) => href),
 };

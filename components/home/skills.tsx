@@ -1,17 +1,18 @@
 import { Section } from "@/components/home/section";
-import { SectionHeading, TagList } from "@/components/ui";
 import { skills } from "@/content/profile";
 
 export function Skills() {
   return (
-    <Section title="Skills">
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <Section title="Skills" id="skills" band>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-3 lg:grid-cols-5">
         {skills.map(({ area, items }) => (
           <div key={area}>
-            <SectionHeading level={3}>{area}</SectionHeading>
-            <div className="mt-3">
-              <TagList items={items} />
-            </div>
+            <h3 className="text-small text-on-violet-band-muted">{area}</h3>
+            <ul className="mt-3 flex flex-col gap-2 text-lead leading-tight font-bold">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
