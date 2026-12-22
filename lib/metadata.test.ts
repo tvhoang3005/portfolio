@@ -15,7 +15,7 @@ test("builds matching search, canonical and sharing metadata", () => {
     openGraph: {
       type: "website",
       siteName: "Hoang Truong",
-      locale: "en",
+      locale: "en_US",
       title: "Projects",
       description: "What I built",
       url: "/projects",

@@ -22,7 +22,7 @@ export function pageMetadata({
     openGraph: {
       type,
       siteName,
-      locale: "en",
+      locale: "en_US",
       title,
       description,
       url: path,

@@ -7,13 +7,15 @@ import { Section } from "@/components/home/section";
 import { Skills } from "@/components/home/skills";
 import { about, profile } from "@/content/profile";
 import { pageMetadata, personJsonLd } from "@/lib/metadata";
-import { siteName } from "@/lib/site";
-
-const title = `${siteName} – ${profile.role}`;
+import { homeTitle } from "@/lib/site";
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title, description: profile.summary, path: "/" }),
-  title: { absolute: title },
+  ...pageMetadata({
+    title: homeTitle,
+    description: profile.summary,
+    path: "/",
+  }),
+  title: { absolute: homeTitle },
 };
 
 export default function HomePage() {
