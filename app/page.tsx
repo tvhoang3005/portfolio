@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Experience } from "@/components/home/experience";
 import { FeaturedCaseStudies } from "@/components/home/featured-case-studies";
-import { FeaturedProjects } from "@/components/home/featured-projects";
 import { Hero } from "@/components/home/hero";
 import { Section } from "@/components/home/section";
 import { Skills } from "@/components/home/skills";
@@ -37,7 +36,6 @@ export default function HomePage() {
       </Section>
       <Experience />
       <FeaturedCaseStudies />
-      <FeaturedProjects />
       <Skills />
     </div>
   );
