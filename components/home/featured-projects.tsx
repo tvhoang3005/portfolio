@@ -1,12 +1,12 @@
 import { Section } from "@/components/home/section";
 import { Card, Link, SectionHeading, TagList } from "@/components/ui";
-import { featuredProjects } from "@/content/profile";
+import { projects } from "@/content/projects";
 
 export function FeaturedProjects() {
   return (
     <Section title="Featured projects">
       <div className="grid gap-6 md:grid-cols-2">
-        {featuredProjects.map(({ name, summary, stack, source }) => (
+        {projects.map(({ name, summary, stack, source }) => (
           <Card key={name}>
             <SectionHeading level={3}>
               <Link href={source}>{name}</Link>
@@ -18,6 +18,9 @@ export function FeaturedProjects() {
           </Card>
         ))}
       </div>
+      <p className="mt-6">
+        <Link href="/projects">See all projects</Link>
+      </p>
     </Section>
   );
 }
