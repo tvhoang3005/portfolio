@@ -17,6 +17,13 @@ for (const [device, viewport] of Object.entries(viewports)) {
           const response = await page.goto(path);
           expect(response?.status()).toBe(pages.includes(path) ? 200 : 404);
 
+          // Text that is still fading in has too little contrast.
+          await page.evaluate(() =>
+            Promise.all(
+              document.getAnimations().map(({ finished }) => finished),
+            ),
+          );
+
           const { violations } = await new AxeBuilder({ page }).analyze();
           expect(violations).toEqual([]);
         });
