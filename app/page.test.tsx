@@ -1,12 +1,31 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, within } from "@testing-library/react";
-import { beforeEach, expect, test } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { beforeEach, expect, test, vi } from "vitest";
 import HomePage from "@/app/page";
 import { jobs } from "@/content/profile";
 import { projects as allProjects } from "@/content/projects";
+import type { CaseStudy } from "@/lib/case-studies";
+
+const getCaseStudies = vi.hoisted(() => vi.fn<() => CaseStudy[]>());
+vi.mock("@/lib/case-studies", () => ({ getCaseStudies }));
+
+function study(slug: string): CaseStudy {
+  return {
+    slug,
+    title: `Title of ${slug}`,
+    summary: `Summary of ${slug}`,
+    role: "Frontend engineer",
+    period: { start: "2024-01" },
+    stack: ["React"],
+    tags: ["Migration"],
+    readingMinutes: 4,
+    body: "",
+  };
+}
 
 beforeEach(() => {
+  getCaseStudies.mockReturnValue(["a", "b", "c", "d", "e"].map(study));
   render(<HomePage />);
 });
 
@@ -101,4 +120,43 @@ test("leads to the projects page", () => {
   expect(
     screen.getByRole("link", { name: "See all projects" }),
   ).toHaveAttribute("href", "/projects");
+});
+
+test("features the four newest case studies", () => {
+  const section = region("Case studies");
+  const links = section
+    .getAllByRole("heading", { level: 3 })
+    .map((heading) => within(heading).getByRole("link").getAttribute("href"));
+
+  expect(links).toEqual([
+    "/case-studies/a",
+    "/case-studies/b",
+    "/case-studies/c",
+    "/case-studies/d",
+  ]);
+  expect(
+    section.getByRole("link", { name: "See all case studies" }),
+  ).toHaveAttribute("href", "/case-studies");
+});
+
+test("shows its sections in order", () => {
+  expect(
+    screen
+      .getAllByRole("heading", { level: 2 })
+      .map((heading) => heading.textContent),
+  ).toEqual([
+    "About",
+    "Experience",
+    "Case studies",
+    "Featured projects",
+    "Skills",
+  ]);
+});
+
+test("leaves out case studies when there are none", () => {
+  cleanup();
+  getCaseStudies.mockReturnValue([]);
+  render(<HomePage />);
+
+  expect(screen.queryByText(/case studies/i)).toBeNull();
 });

@@ -1,4 +1,5 @@
 import { Experience } from "@/components/home/experience";
+import { FeaturedCaseStudies } from "@/components/home/featured-case-studies";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { Hero } from "@/components/home/hero";
 import { Section } from "@/components/home/section";
@@ -17,6 +18,7 @@ export default function HomePage() {
         </div>
       </Section>
       <Experience />
+      <FeaturedCaseStudies />
       <FeaturedProjects />
       <Skills />
     </div>
