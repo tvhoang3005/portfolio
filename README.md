@@ -4,7 +4,7 @@ Personal portfolio website: case studies, projects and CV. Next.js, TypeScript, 
 
 ## Development
 
-Requires Node.js 24 (`.nvmrc`).
+Requires Node.js 24.15 or later in the 24.x line (`.nvmrc`).
 
 ```bash
 npm ci
