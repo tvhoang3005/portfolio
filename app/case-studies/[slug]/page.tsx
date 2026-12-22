@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyBody } from "@/components/case-studies/case-study-body";
+import { CaseStudyTitle } from "@/components/case-studies/case-study-title";
+import { PageTransition } from "@/components/layout/page-transition";
 import { Link, SectionHeading, TagList } from "@/components/ui";
 import { getCaseStudies, getNextCaseStudy } from "@/lib/case-studies";
 import { pageMetadata } from "@/lib/metadata";
@@ -44,43 +46,47 @@ export default async function CaseStudyPage({
   ];
 
   return (
-    <article>
-      <header className="max-w-text">
-        <SectionHeading level={1}>{study.title}</SectionHeading>
-        <p className="mt-4 text-lead text-muted">{study.summary}</p>
-        <dl className="mt-8 grid gap-6 border-y border-border py-6 sm:grid-cols-3">
-          {facts.map(({ label, value }) => (
-            <div key={label}>
-              <dt className="text-small text-muted">{label}</dt>
-              <dd>{value}</dd>
+    <PageTransition>
+      <article>
+        <header className="max-w-text">
+          <CaseStudyTitle slug={study.slug}>
+            <SectionHeading level={1}>{study.title}</SectionHeading>
+          </CaseStudyTitle>
+          <p className="mt-4 text-lead text-muted">{study.summary}</p>
+          <dl className="mt-8 grid gap-6 border-y border-border py-6 sm:grid-cols-3">
+            {facts.map(({ label, value }) => (
+              <div key={label}>
+                <dt className="text-small text-muted">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+            <div className="sm:col-span-3">
+              <dt className="text-small text-muted">Stack</dt>
+              <dd className="mt-2">
+                <TagList items={study.stack} />
+              </dd>
             </div>
-          ))}
-          <div className="sm:col-span-3">
-            <dt className="text-small text-muted">Stack</dt>
-            <dd className="mt-2">
-              <TagList items={study.stack} />
-            </dd>
-          </div>
-          <div className="sm:col-span-3">
-            <dt className="text-small text-muted">Tags</dt>
-            <dd className="mt-2">
-              <TagList items={study.tags} />
-            </dd>
-          </div>
-        </dl>
-      </header>
-      <div className="mt-6">
-        <CaseStudyBody source={study.body} />
-      </div>
-      {next && (
-        <nav
-          aria-label="More case studies"
-          className="mt-16 max-w-text border-t border-border pt-6"
-        >
-          <p className="text-small text-muted">Next case study</p>
-          <Link href={`/case-studies/${next.slug}`}>{next.title}</Link>
-        </nav>
-      )}
-    </article>
+            <div className="sm:col-span-3">
+              <dt className="text-small text-muted">Tags</dt>
+              <dd className="mt-2">
+                <TagList items={study.tags} />
+              </dd>
+            </div>
+          </dl>
+        </header>
+        <div className="mt-6">
+          <CaseStudyBody source={study.body} />
+        </div>
+        {next && (
+          <nav
+            aria-label="More case studies"
+            className="mt-16 max-w-text border-t border-border pt-6"
+          >
+            <p className="text-small text-muted">Next case study</p>
+            <Link href={`/case-studies/${next.slug}`}>{next.title}</Link>
+          </nav>
+        )}
+      </article>
+    </PageTransition>
   );
 }
