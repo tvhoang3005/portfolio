@@ -4,26 +4,26 @@ import { pageMetadata } from "@/lib/metadata";
 test("builds matching search, canonical and sharing metadata", () => {
   expect(
     pageMetadata({
-      title: "Projects",
-      description: "What I built",
-      path: "/projects",
+      title: "Case studies",
+      description: "What I learned",
+      path: "/case-studies",
     }),
   ).toEqual({
-    title: "Projects",
-    description: "What I built",
-    alternates: { canonical: "/projects" },
+    title: "Case studies",
+    description: "What I learned",
+    alternates: { canonical: "/case-studies" },
     openGraph: {
       type: "website",
       siteName: "Hoang Truong",
       locale: "en_US",
-      title: "Projects",
-      description: "What I built",
-      url: "/projects",
+      title: "Case studies",
+      description: "What I learned",
+      url: "/case-studies",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Projects",
-      description: "What I built",
+      title: "Case studies",
+      description: "What I learned",
     },
   });
 });

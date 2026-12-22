@@ -1,6 +1,6 @@
 # portfolio
 
-Personal portfolio website: case studies, projects and CV. Next.js, TypeScript, Tailwind, deployed on Vercel
+Personal portfolio website: case studies and CV. Next.js, TypeScript, Tailwind, deployed on Vercel
 
 ## Development
 

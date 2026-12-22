@@ -1,11 +1,9 @@
 import { expect, test } from "vitest";
 import { metadata as caseStudies } from "@/app/case-studies/page";
 import { metadata as home } from "@/app/page";
-import { metadata as projects } from "@/app/projects/page";
 
 test.each([
   ["/", home],
-  ["/projects", projects],
   ["/case-studies", caseStudies],
 ])("%s has its own canonical URL and sharing tags", (path, metadata) => {
   const { description } = metadata;
