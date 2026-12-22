@@ -8,6 +8,8 @@ next-env.d.ts
 
 # testing
 /coverage
+/test-results
+/.lighthouseci
 
 # misc
 .DS_Store

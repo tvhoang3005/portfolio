@@ -10,6 +10,6 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
-    exclude: [...configDefaults.exclude, ".next/**", ".claude/**"],
+    exclude: [...configDefaults.exclude, ".next/**", ".claude/**", "e2e/**"],
   },
 });
