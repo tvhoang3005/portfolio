@@ -14,7 +14,6 @@ beforeEach(() => {
 test("the sitemap lists every published page", () => {
   expect(sitemap().map(({ url }) => url)).toEqual([
     `${site}/`,
-    `${site}/projects`,
     `${site}/case-studies`,
     `${site}/case-studies/one`,
     `${site}/case-studies/two`,
@@ -24,10 +23,7 @@ test("the sitemap lists every published page", () => {
 test("the sitemap leaves out an empty case study index", () => {
   getCaseStudies.mockReturnValue([]);
 
-  expect(sitemap().map(({ url }) => url)).toEqual([
-    `${site}/`,
-    `${site}/projects`,
-  ]);
+  expect(sitemap().map(({ url }) => url)).toEqual([`${site}/`]);
 });
 
 test("robots.txt allows crawling and links to the sitemap", () => {

@@ -9,7 +9,6 @@ export function SiteHeader() {
   if (getCaseStudies().length > 0) {
     links.push({ href: "/case-studies", label: "Case studies" });
   }
-  links.push({ href: "/projects", label: "Projects" });
 
   return (
     <header className="border-b border-border">

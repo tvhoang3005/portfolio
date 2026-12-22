@@ -34,15 +34,6 @@ test("header navigation does not mark Home on other pages", () => {
   expect(homeNavLink()).not.toHaveAttribute("aria-current");
 });
 
-test("header navigation links to projects", () => {
-  pathname.value = "/projects";
-  render(<SiteHeader />);
-
-  const link = screen.getByRole("link", { name: "Projects" });
-  expect(link).toHaveAttribute("href", "/projects");
-  expect(link).toHaveAttribute("aria-current", "page");
-});
-
 test("header navigation lists case studies only when there are some", () => {
   getCaseStudies.mockReturnValue([]);
   const { unmount } = render(<SiteHeader />);

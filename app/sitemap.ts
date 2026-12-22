@@ -3,7 +3,7 @@ import { getCaseStudies } from "@/lib/case-studies";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/projects"];
+  const paths = ["/"];
   const studies = getCaseStudies();
   if (studies.length > 0) {
     paths.push(
