@@ -15,6 +15,8 @@
   --color-muted: light-dark(#565c66, #a3aab5);
   --color-border: light-dark(#d9dce1, #2b3037);
   --color-accent: light-dark(#1d4ed8, #8ab4ff);
+  /* Accent while hovered or pressed. */
+  --color-accent-strong: light-dark(#1e3a8a, #bcd4ff);
   --color-on-accent: light-dark(#ffffff, #0b0d10);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -162,6 +164,65 @@
     animation: draw-down linear backwards;
     animation-timeline: view(block 0% 35%);
     animation-range: entry-crossing 0% entry-crossing 100%;
+  }
+}
+
+/* Lights up the border around --x and --y, which the component sets from the pointer. */
+@utility spotlight {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: radial-gradient(
+      16rem circle at var(--x, 50%) var(--y, 50%),
+      var(--color-accent),
+      transparent
+    );
+    /* Cuts out the content box, so only a 2px ring shows. */
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  @variant hover {
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+/* The background draws over the normal underline, which stays for print and for
+   screens where the background isn't shown. */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0%
+    max(2px, 0.1em) no-repeat;
+  transition:
+    background-size var(--duration-base) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+
+  @variant hover {
+    background-size: 100% max(2px, 0.1em);
+    /* High-contrast mode removes backgrounds. */
+    @media (forced-colors: active) {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  &:focus-visible {
+    background-size: 100% max(2px, 0.1em);
+    @media (forced-colors: active) {
+      text-decoration-thickness: 2px;
+    }
   }
 }
 
