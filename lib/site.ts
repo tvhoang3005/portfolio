@@ -2,6 +2,9 @@ import { profile } from "@/content/profile";
 
 export const siteName = profile.name;
 
+/** The public address. Canonical links, the sitemap and sharing images use it. */
+export const siteUrl = "https://jordantruong.vercel.app";
+
 export const footerLinks = [
   { href: "https://github.com/tvhoang3005", label: "GitHub" },
   {
