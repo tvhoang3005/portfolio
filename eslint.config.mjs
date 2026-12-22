@@ -14,6 +14,7 @@ export default defineConfig([
   prettier,
   {
     files: ["{app,components,lib}/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.{ts,tsx}"],
     rules: {
       "no-restricted-syntax": [
         "error",

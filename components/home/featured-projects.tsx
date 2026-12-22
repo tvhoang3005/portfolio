@@ -1,5 +1,5 @@
 import { Section } from "@/components/home/section";
-import { Card, Link, SectionHeading, Tag } from "@/components/ui";
+import { Card, Link, SectionHeading, TagList } from "@/components/ui";
 import { featuredProjects } from "@/content/profile";
 
 export function FeaturedProjects() {
@@ -12,13 +12,9 @@ export function FeaturedProjects() {
               <Link href={source}>{name}</Link>
             </SectionHeading>
             <p className="mt-2">{summary}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {stack.map((item) => (
-                <li key={item}>
-                  <Tag>{item}</Tag>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4">
+              <TagList items={stack} />
+            </div>
           </Card>
         ))}
       </div>

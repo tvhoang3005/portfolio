@@ -6,6 +6,8 @@ import { SkipLink } from "@/components/layout/skip-link";
 import { stubSystemTheme } from "@/lib/test-utils";
 
 const pathname = vi.hoisted(() => ({ value: "/" }));
+const getCaseStudies = vi.hoisted(() => vi.fn((): unknown[] => []));
+vi.mock("@/lib/case-studies", () => ({ getCaseStudies }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.value }));
 
 beforeEach(() => {
@@ -29,6 +31,21 @@ test("header navigation does not mark Home on other pages", () => {
   pathname.value = "/elsewhere";
   render(<SiteHeader />);
 
+  expect(homeNavLink()).not.toHaveAttribute("aria-current");
+});
+
+test("header navigation lists case studies only when there are some", () => {
+  getCaseStudies.mockReturnValue([]);
+  const { unmount } = render(<SiteHeader />);
+  expect(screen.queryByRole("link", { name: "Case studies" })).toBeNull();
+  unmount();
+
+  getCaseStudies.mockReturnValue([{}]);
+  pathname.value = "/case-studies/a-study";
+  render(<SiteHeader />);
+  const link = screen.getByRole("link", { name: "Case studies" });
+  expect(link).toHaveAttribute("href", "/case-studies");
+  expect(link).toHaveAttribute("aria-current", "true");
   expect(homeNavLink()).not.toHaveAttribute("aria-current");
 });
 
