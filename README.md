@@ -40,7 +40,7 @@ Durations, easings, keyframes and the stagger step are tokens in `app/globals.cs
 - Use tokens for timing. ESLint rejects raw values such as `duration-150`, `"200ms"` or `{ duration: 200 }`.
 - Keep components as Server Components unless the effect needs the browser.
 - Don't fade text with a scroll-driven animation. It stops when the visitor stops scrolling, which leaves the text faded.
-- Don't handle `prefers-reduced-motion` in components. `app/globals.css` turns off animations and transitions for elements, `::before` and `::after`. View transitions need their own rule.
+- Don't handle `prefers-reduced-motion` in components. `app/globals.css` turns off animations and transitions for elements, `::before` and `::after`. It doesn't cover view transitions, so check the setting in JavaScript before starting one, as `components/layout/theme-toggle.tsx` does.
 
 | Class                                                    | Use                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
