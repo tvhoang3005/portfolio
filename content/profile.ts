@@ -57,6 +57,7 @@ export const jobs: Job[] = [
     highlights: [
       "Defined the frontend architecture, coding conventions and build setup for all frontend projects.",
       "Built a real-time website builder on GraphQL subscriptions.",
+      "Built a CV builder on my own, and helped build a classroom dashboard.",
       "Architected a single sign-on system shared across several platforms.",
     ],
   },
