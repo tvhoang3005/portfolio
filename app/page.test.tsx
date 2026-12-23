@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import HomePage from "@/app/page";
-import { about, jobs } from "@/content/profile";
+import { about, jobs, mainSkills } from "@/content/profile";
 import type { CaseStudy } from "@/lib/case-studies";
 
 const getCaseStudies = vi.hoisted(() => vi.fn<() => CaseStudy[]>());
@@ -102,6 +102,14 @@ test("groups skills by area", () => {
   ]);
 });
 
+test("makes the main skills stand out", () => {
+  const standOut = region("Skills")
+    .getAllByRole("strong")
+    .map((skill) => skill.textContent);
+
+  expect(new Set(standOut)).toEqual(mainSkills);
+});
+
 test("features the four newest case studies", () => {
   const section = region("Case studies");
   // Closed rows hide their link until they are opened.
@@ -131,6 +139,14 @@ test("shows each case study's overview, with only the first one open", () => {
   for (const text of ["Problem of b", "Approach of b", "Result of b"]) {
     expect(rows[1]).toHaveTextContent(text);
   }
+});
+
+test("shows a case study's problem and result before it is opened", () => {
+  const summary = document.querySelectorAll("details > summary")[1];
+
+  expect(summary).toHaveTextContent("Problem of b");
+  expect(summary).toHaveTextContent("Result of b");
+  expect(summary).not.toHaveTextContent("Approach of b");
 });
 
 test("shows its sections in order", () => {

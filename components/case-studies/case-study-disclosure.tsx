@@ -13,12 +13,6 @@ export function CaseStudyDisclosure({
   isOpen,
 }: CaseStudyDisclosureProps) {
   const { problem, approach, result } = study.overview;
-  const parts = [
-    { label: "Problem", text: problem },
-    { label: "What I did", text: approach },
-    { label: "Result", text: result },
-  ];
-
   return (
     <details
       name="case-studies"
@@ -26,9 +20,20 @@ export function CaseStudyDisclosure({
       className="group border-t-3 border-foreground"
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 transition hover:text-accent active:opacity-80 [&::-webkit-details-marker]:hidden">
-        <CaseStudyTitle slug={study.slug}>
-          <SectionHeading level={3}>{study.title}</SectionHeading>
-        </CaseStudyTitle>
+        <div className="grow">
+          <CaseStudyTitle slug={study.slug}>
+            <SectionHeading level={3}>{study.title}</SectionHeading>
+          </CaseStudyTitle>
+          <div className="mt-4 grid gap-x-10 gap-y-3 md:grid-cols-2">
+            <p>
+              <span className="block text-small">Problem</span> {problem}
+            </p>
+            <p className="font-bold">
+              <span className="block text-small font-normal">Result</span>{" "}
+              {result}
+            </p>
+          </div>
+        </div>
         <svg
           aria-hidden="true"
           viewBox="0 0 28 28"
@@ -41,14 +46,9 @@ export function CaseStudyDisclosure({
         </svg>
       </summary>
       <div className="pt-1 pb-9">
-        <dl className="grid gap-x-10 gap-y-5 md:grid-cols-3">
-          {parts.map(({ label, text }) => (
-            <div key={label}>
-              <dt className="font-bold">{label}</dt>
-              <dd className="mt-1">{text}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="max-w-text">
+          <span className="block text-small">What I did</span> {approach}
+        </p>
         <p className="mt-6 font-bold">
           <Link href={`/case-studies/${study.slug}`}>
             Read the full case study

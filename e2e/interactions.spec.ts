@@ -304,3 +304,18 @@ for (const path of ["/", "/case-studies", caseStudy, "/not-a-page"]) {
     });
   }
 }
+
+test("the footer copies the email address", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await footer
+    .getByRole("button", { name: "tvhoang3005@gmail.com Copy" })
+    .click();
+
+  await expect(footer.getByText("Copied!")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "tvhoang3005@gmail.com",
+  );
+  await expect(footer.getByText("Copied!")).toBeHidden();
+});
