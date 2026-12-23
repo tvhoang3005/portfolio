@@ -45,7 +45,7 @@ export function CareerExplorer({
 
   return (
     <div className="grid gap-12 lg:grid-cols-2 lg:gap-14">
-      <div>
+      <div className="lg:sticky lg:top-4 lg:self-start">
         <p className="font-bold">Every month since {years[0].year}</p>
         {/* The list of jobs has the same dates as text. */}
         <div aria-hidden="true" className="mt-5 flex flex-col gap-1 sm:gap-2">
@@ -114,6 +114,23 @@ export function CareerExplorer({
             >
               {job.highlights.map((highlight) => (
                 <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+            <h4 className="mt-7 font-bold">Key achievements</h4>
+            <ul
+              aria-label={`${job.company} achievements`}
+              className="mt-3 flex flex-col gap-4"
+            >
+              {job.achievements.map(({ name, part, why, result }) => (
+                <li key={name} className="border-t border-foreground-soft pt-3">
+                  <p className="font-bold">{name}</p>
+                  <p className="mt-1">
+                    {part} {why}
+                  </p>
+                  <p className="mt-1 font-bold">
+                    <span className="font-normal">Result:</span> {result}
+                  </p>
+                </li>
               ))}
             </ul>
           </li>
