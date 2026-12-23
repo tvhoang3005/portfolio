@@ -1,11 +1,21 @@
 import type { Period } from "@/lib/period";
 
+export type Achievement = {
+  name: string;
+  /** How much of the work was mine. */
+  part: string;
+  /** Why it mattered to the company or its users. */
+  why?: string;
+  result: string;
+};
+
 export type Job = Period & {
   company: string;
   role: string;
   /** Its colour in the calendar and behind its text. */
   tone: "terracotta" | "blue" | "amber";
   highlights: string[];
+  achievements: Achievement[];
 };
 
 export const profile = {
@@ -32,8 +42,37 @@ export const jobs: Job[] = [
     highlights: [
       "Own the Partnerships domain of an Australian online marketplace, across the React/Remix web platform, the React Native app and internal admin tools.",
       "Migrated the Partnerships React app to the Remix framework, from evaluating solutions and planning through to testing and deployment.",
-      "Led Perks from investigation to implementation, integrating Braze banners and content cards into the Remix web app and the React Native app to show partner offers.",
       "Build and maintain end-to-end tests with Cypress and Maestro that protect critical user flows.",
+    ],
+    achievements: [
+      {
+        name: "Perks",
+        part: "Led it from investigation to implementation, integrating Braze banners and content cards into the Remix web app and the React Native app to show partner offers.",
+        result:
+          "Helped the Partnerships domain beat its 2026 commercial target.",
+      },
+      {
+        name: "$500 Perk Bonus",
+        part: "Delivered 20 of the epic's 34 tickets, across web, admin and API.",
+        result:
+          "Tradies claim the bonus online, and operations review the claims in one queue.",
+      },
+      {
+        name: "Design.com logo widget",
+        part: "Built the widget in the business app.",
+        result: "25.5% click-through, the best of any partner touchpoint.",
+      },
+      {
+        name: "Retiring the legacy platform",
+        part: "Moved three enrolment pages, and co-owned the rest of the move.",
+        why: "Nobody could switch the old platform off while a flow still ran on it.",
+        result: "About 25,000 lines removed.",
+      },
+      {
+        name: "ID Verification",
+        part: "Built the new frontend flow after moving to a new team.",
+        result: "Shipped within two months, in a domain that was new to me.",
+      },
     ],
   },
   {
@@ -47,6 +86,26 @@ export const jobs: Job[] = [
       "Improved performance and SEO across several projects, raising Lighthouse performance scores to 90+ on key pages.",
       "Set up and led the code-review process.",
     ],
+    achievements: [
+      {
+        name: "Miraiz",
+        part: "Built the news site that supports the recruitment site with my team, on microCMS.",
+        why: "It was the company's first development project, and helped it win later ones: hipro, doda, HR Spanner and PCA.",
+        result: "Lighthouse score raised from 75 to 90+.",
+      },
+      {
+        name: "hipro",
+        part: "Investigated and applied the performance and security work myself.",
+        result:
+          "Smaller images and fonts for faster pages, and a Content Security Policy.",
+      },
+      {
+        name: "Parsing",
+        part: "Planned the work and wrote the frontend.",
+        why: "It let candidates practise for their interviews.",
+        result: "Delivered in two sprints, earlier than expected.",
+      },
+    ],
   },
   {
     company: "WeAI Education & Technology",
@@ -57,8 +116,24 @@ export const jobs: Job[] = [
     highlights: [
       "Defined the frontend architecture, coding conventions and build setup for all frontend projects.",
       "Built a real-time website builder on GraphQL subscriptions.",
-      "Built a CV builder on my own, and helped build a classroom dashboard.",
-      "Architected a single sign-on system shared across several platforms.",
+    ],
+    achievements: [
+      {
+        name: "Single sign-on",
+        part: "Investigated and built it on my own.",
+        why: "Every platform in the company's system signs in through it.",
+        result: "Delivered in one sprint.",
+      },
+      {
+        name: "CV builder",
+        part: "Built it on my own.",
+        result: "Delivered in about a week.",
+      },
+      {
+        name: "Classroom dashboard",
+        part: "One of two frontend developers.",
+        result: "Delivered in one sprint.",
+      },
     ],
   },
 ];

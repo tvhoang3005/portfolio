@@ -89,6 +89,23 @@ test("lists jobs newest first with dates and two to four highlights", () => {
   }
 });
 
+test("shows each job's achievements with my part and the result", () => {
+  const experience = region("Experience");
+
+  for (const { company, achievements } of jobs) {
+    const items = within(
+      experience.getByRole("list", { name: `${company} achievements` }),
+    ).getAllByRole("listitem");
+
+    expect(items).toHaveLength(achievements.length);
+    achievements.forEach(({ name, part, why, result }, index) => {
+      for (const text of [name, part, why, result]) {
+        if (text) expect(items[index]).toHaveTextContent(text);
+      }
+    });
+  }
+});
+
 test("groups skills by area", () => {
   const areas = region("Skills")
     .getAllByRole("heading", { level: 3 })

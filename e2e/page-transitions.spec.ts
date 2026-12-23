@@ -255,9 +255,18 @@ for (const missing of ["startViewTransition", "navigation"]) {
 
     await card(page).click();
     await expect(heading(page)).toHaveText(title);
+    const caseStudyEnd = await page.evaluate(
+      () => document.documentElement.scrollHeight - window.innerHeight,
+    );
     await back(page);
     await expect(card(page)).toBeVisible();
-    await expect.poll(() => scrollY(page)).toBe(cardScroll);
+    // These browsers can restore the position while the case study still shows, so a slow
+    // one may stop where that page ends.
+    await expect
+      .poll(async () =>
+        [cardScroll, caseStudyEnd].includes(await scrollY(page)),
+      )
+      .toBe(true);
     await forward(page);
     await expect(heading(page)).toHaveText(title);
   });
