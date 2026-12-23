@@ -111,13 +111,7 @@ test("groups skills by area", () => {
     .getAllByRole("heading", { level: 3 })
     .map((heading) => heading.textContent);
 
-  expect(areas).toEqual([
-    "Core",
-    "State & data",
-    "Testing",
-    "Delivery",
-    "AI-assisted",
-  ]);
+  expect(areas).toEqual(["Core", "State & data", "UI", "Testing", "Delivery"]);
 });
 
 test("makes the main skills stand out", () => {
