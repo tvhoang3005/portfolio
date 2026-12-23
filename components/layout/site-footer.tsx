@@ -4,7 +4,7 @@ import { email, profileLinks } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-amber-band py-12 text-on-amber-band focus-ring-current sm:py-20">
+    <footer className="bg-green-band py-12 sm:py-20">
       <Container>
         <p className="font-display text-contact font-black tracking-heading wrap-anywhere">
           <Link href={`mailto:${email}`}>{email}</Link>

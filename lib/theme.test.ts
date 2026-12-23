@@ -44,6 +44,18 @@ test("goes back to following the system when the choice matches it", () => {
   expect(currentTheme()).toBe("dark");
 });
 
+test.each(["light", "dark"] as const)(
+  "keeps the reader theme when the system changes from %s",
+  (initial) => {
+    const system = stubSystemTheme(initial);
+    setTheme("reader");
+    system.change(initial === "light" ? "dark" : "light");
+
+    expect(currentTheme()).toBe("reader");
+    expect(localStorage.getItem("theme")).toBe("reader");
+  },
+);
+
 test("still switches when storage is blocked", () => {
   stubSystemTheme("light");
   const setItem = vi
@@ -60,6 +72,7 @@ test("still switches when storage is blocked", () => {
 test.each([
   ["dark", "dark"],
   ["light", "light"],
+  ["reader", "reader"],
   ["purple", undefined],
 ])("the page script turns a saved %s into %s", (saved, applied) => {
   localStorage.setItem("theme", saved);

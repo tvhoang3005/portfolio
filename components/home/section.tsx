@@ -17,7 +17,7 @@ export function Section({ title, id, band = false, children }: SectionProps) {
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`py-14 sm:py-20 lg:py-28 ${band ? "bg-violet-band text-on-violet-band focus-ring-current" : ""}`}
+      className={`py-14 sm:py-20 lg:py-28 ${band ? "bg-peach-band" : ""}`}
     >
       <Container>
         <SectionHeading id={headingId}>{title}</SectionHeading>

@@ -7,14 +7,14 @@ import { careerCalendar, toYearMonth } from "@/lib/career-calendar";
 import { formatMonth, formatPeriod, type YearMonth } from "@/lib/period";
 
 const dots: Record<Job["tone"], string> = {
-  violet: "bg-violet",
-  rose: "bg-rose",
+  terracotta: "bg-terracotta",
+  blue: "bg-blue",
   amber: "bg-amber",
 };
 
 const tints: Record<Job["tone"], string> = {
-  violet: "bg-violet-tint",
-  rose: "bg-rose-tint",
+  terracotta: "bg-terracotta-tint",
+  blue: "bg-blue-tint",
   amber: "bg-amber-tint",
 };
 
@@ -59,7 +59,7 @@ export function CareerExplorer({
                   <span
                     key={month}
                     title={job && `${formatMonth(month)}, ${job.company}`}
-                    className={`aspect-square rounded-full transition duration-base ${job ? dots[job.tone] : "border-2 border-border"} ${job && isDimmed(job) ? "scale-60 opacity-20" : ""}`}
+                    className={`aspect-square rounded-full transition duration-base ${job ? dots[job.tone] : "border-2 border-border-strong"} ${job && isDimmed(job) ? "scale-60 opacity-20" : ""}`}
                   />
                 ))}
               </div>
@@ -79,7 +79,7 @@ export function CareerExplorer({
               onClick={() =>
                 setChosen(chosen === company ? undefined : company)
               }
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-border px-4 text-small font-bold transition hover:border-muted active:scale-98 aria-pressed:border-foreground aria-pressed:hover:border-muted"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-border-strong px-4 text-small font-bold transition hover:border-muted active:scale-98 aria-pressed:border-foreground aria-pressed:hover:border-muted"
             >
               <span
                 aria-hidden="true"
@@ -107,7 +107,7 @@ export function CareerExplorer({
               </SectionHeading>
             </div>
             <p className="mt-1.5 font-bold">{job.role}</p>
-            <p className="text-muted">{formatPeriod(job)}</p>
+            <p className="text-foreground-soft">{formatPeriod(job)}</p>
             <ul
               aria-label={`${job.company} highlights`}
               className="mt-3.5 flex list-disc flex-col gap-2 pl-5"

@@ -34,7 +34,7 @@ test("switches inside a view transition when the browser has them", async () => 
   stubSystemTheme("light");
   const transition = stubViewTransition();
   render(<ThemeToggle />);
-  const toggle = screen.getByRole("button", { name: "Dark theme" });
+  const toggle = screen.getByRole("button", { name: /^Theme: / });
 
   act(() => toggle.click());
   expect(transition.start).toHaveBeenCalledOnce();
@@ -42,8 +42,8 @@ test("switches inside a view transition when the browser has them", async () => 
   expect(root).toHaveAttribute("data-theme-switching");
 
   act(() => transition.run());
-  expect(root.dataset.theme).toBe("dark");
-  expect(toggle).toHaveAttribute("aria-pressed", "true");
+  expect(root.dataset.theme).toBe("reader");
+  expect(toggle).toHaveAccessibleName("Theme: Reader");
 
   transition.finish();
   await vi.waitFor(() =>
@@ -55,7 +55,7 @@ test("a transition cut short leaves the switch to the next one", async () => {
   stubSystemTheme("light");
   const first = stubViewTransition();
   render(<ThemeToggle />);
-  const toggle = screen.getByRole("button", { name: "Dark theme" });
+  const toggle = screen.getByRole("button", { name: /^Theme: / });
   act(() => toggle.click());
 
   const second = stubViewTransition();
@@ -75,25 +75,28 @@ test("switches at once when the visitor prefers reduced motion", () => {
   const transition = stubViewTransition();
   render(<ThemeToggle />);
 
-  act(() => screen.getByRole("button", { name: "Dark theme" }).click());
+  act(() => screen.getByRole("button", { name: /^Theme: / }).click());
   expect(transition.start).not.toHaveBeenCalled();
-  expect(root.dataset.theme).toBe("dark");
+  expect(root.dataset.theme).toBe("reader");
   expect(root).not.toHaveAttribute("data-theme-switching");
 });
 
-test("shows whether dark theme is on and switches it", () => {
+test("goes through light, reader and dark, and names the current one", () => {
   const system = stubSystemTheme("light");
   render(<ThemeToggle />);
-  const toggle = screen.getByRole("button", { name: "Dark theme" });
-  expect(toggle).toHaveAttribute("aria-pressed", "false");
+  const toggle = screen.getByRole("button", { name: "Theme: Light" });
 
-  act(() => toggle.click());
-  expect(toggle).toHaveAttribute("aria-pressed", "true");
-  expect(document.documentElement.dataset.theme).toBe("dark");
-
-  act(() => toggle.click());
-  expect(toggle).toHaveAttribute("aria-pressed", "false");
+  for (const [label, chosen] of [
+    ["Reader", "reader"],
+    ["Dark", "dark"],
+    ["Light", undefined],
+  ]) {
+    expect(toggle).toHaveAttribute("title", `Switch to ${label}`);
+    act(() => toggle.click());
+    expect(toggle).toHaveAccessibleName(`Theme: ${label}`);
+    expect(root.dataset.theme).toBe(chosen);
+  }
 
   act(() => system.change("dark"));
-  expect(toggle).toHaveAttribute("aria-pressed", "true");
+  expect(toggle).toHaveAccessibleName("Theme: Dark");
 });
