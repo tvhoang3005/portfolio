@@ -164,6 +164,7 @@ export const skills = [
       "Next.js",
       "Remix",
       "React Native",
+      "Expo",
       "Node.js",
     ],
   },
@@ -180,6 +181,8 @@ export const skills = [
       "styled-components",
       "Sass",
       "D3",
+      "Storybook",
+      "Accessibility (WCAG)",
     ],
   },
   {
