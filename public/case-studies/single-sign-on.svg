@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" text-anchor="middle">
+  <style>
+    .page { fill: #fbf7f1 }
+    .box { fill: #f1e8db; stroke: #6d6760 }
+    .key { fill: #a8461f }
+    .text { fill: #1d1b18 }
+    .on-key { fill: #ffffff }
+    .arrow { stroke: #6d6760; fill: none; stroke-width: 2 }
+    .rule { stroke: #ddd3c5 }
+    .title { font-size: 21px; font-weight: 600; text-anchor: start }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #28241f }
+      .box { fill: #2e2923; stroke: #a3998b }
+      .key { fill: #e0814f }
+      .text { fill: #efe6d6 }
+      .on-key { fill: #1b120d }
+      .arrow { stroke: #a3998b }
+      .rule { stroke: #4f473d }
+    }
+  </style>
+  <rect class="page" width="560" height="400" />
+
+  <g class="box">
+    <rect x="20" y="40" width="190" height="84" rx="8" />
+    <rect x="20" y="276" width="160" height="84" rx="8" />
+    <rect x="200" y="276" width="160" height="84" rx="8" />
+    <rect x="380" y="276" width="160" height="84" rx="8" />
+  </g>
+  <rect class="key" x="350" y="40" width="190" height="84" rx="8" />
+  <g class="text">
+    <text x="115" y="88">Any app</text>
+    <text x="280" y="62">Not signed in</text>
+    <text x="280" y="120">Back again</text>
+    <text x="445" y="206">Shared cookie</text>
+    <text x="100" y="324">Classroom</text>
+    <text x="280" y="324">Profile</text>
+    <text x="460" y="324">Other apps</text>
+  </g>
+  <text class="on-key" x="445" y="88">Sign-in app</text>
+  <path class="arrow" d="M215 74h128m-7-6 7 6-7 6M345 94h-128m7-6-7 6 7 6" />
+  <path class="arrow" d="M445 129v54M445 217v25M100 242h360M100 242v28m-6-7 6 7 6-7M280 242v28m-6-7 6 7 6-7M460 242v28m-6-7 6 7 6-7" />
+</svg>

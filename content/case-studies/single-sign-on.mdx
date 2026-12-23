@@ -1,0 +1,96 @@
+---
+title: "One sign-in for every app: building single sign-on"
+summary: A learning company had several web apps for the same users. I built one app that signs them in to all of them.
+overview:
+  problem: Several web apps shared the same users, and each app needed to know who was signed in.
+  approach: I investigated and built one sign-in app. It keeps the session in a cookie that all the apps can read, then sends the user back to where they came from.
+  result: One sign-in works in every app. Built on my own in one sprint.
+role: Frontend Developer
+period:
+  start: 2021-06
+  end: 2021-07
+stack: [Next.js, React, GraphQL, Apollo Client]
+tags: [Authentication, Architecture]
+steps:
+  - Send every app to one sign-in page
+  - Share the session through a cookie
+  - Return users to where they were
+  - Sign out everywhere
+---
+
+## Context
+
+WeAI Education & Technology builds products for online learning. Users moved between several web apps, such as the classroom and their own profile, and each app had its own subdomain.
+
+I investigated how to share a sign-in between them, and built the solution on my own. The team kept working on the app after that.
+
+## Problem
+
+To a user, the apps were one product with one account. To a browser, they were separate websites.
+
+Without a shared sign-in, every app needs its own forms for signing in, signing up and resetting a password. Users would have to sign in again when they moved from one app to the next, and every change would have to be made in each app.
+
+## Approach
+
+I moved everything about accounts into one app: sign-in with email, Google or Facebook, sign-up, email verification and password reset. The other apps only need to know who the user is.
+
+<Figure
+  src="/case-studies/single-sign-on.svg"
+  alt="An app sends a user who is not signed in to the sign-in app. The sign-in app saves the session in a shared cookie and sends the user back. Every other app reads the same cookie, so the user is already signed in there."
+  width={560}
+  height={400}
+  caption="Sign in once, and every app knows"
+/>
+
+### Share the session with a cookie
+
+`localStorage` belongs to one origin, so an app on another subdomain cannot read it. A cookie can be set for the parent domain, and then every subdomain receives it. This simplified example shows the idea:
+
+```ts
+import Cookies from "js-cookie";
+
+// Every app under example.com receives it.
+Cookies.set("session", token, {
+  domain: ".example.com",
+  path: "/",
+  secure: true,
+});
+```
+
+This is one call, but it took me several rounds to get right. A cookie behaves differently on `localhost` than on a real domain, so a version that worked on my machine could still fail once it was deployed.
+
+### Return users to where they were
+
+An app adds the address of the current page when it sends a user to sign in. That address has to survive every path through the sign-in app. Google and Facebook are the hardest case, because the user leaves the site completely. There, the address travels in the `state` value, which the provider sends back unchanged.
+
+### Know the user before the page renders
+
+The server reads the cookie and loads the user's profile before it renders a page. Someone who is already signed in goes straight on, instead of seeing the form first.
+
+### Keep the session alive
+
+The session token expires. Before a request, the app checks the token and gets a new one if it needs to, so users are not signed out in the middle of their work.
+
+### Sign out everywhere
+
+Signing out turned out to be harder than signing in. A browser deletes a cookie only if the domain and path match the ones it was set with. If one copy is left on a subdomain, that app still treats the user as signed in. So signing out clears the shared cookie and any copies that a single app might hold.
+
+## Trade-offs
+
+**Only for apps on one domain.** A shared cookie works because all the apps live under the same parent domain. An app on a different domain would need another method, such as OpenID Connect.
+
+**One app that everyone depends on.** If the sign-in app is down, nobody can sign in anywhere. In return, there is only one place to fix and protect.
+
+**Every app has to be trusted.** All apps under the domain receive the session, so the weakest one matters to the others.
+
+## Result
+
+Users sign in once and move between the apps without signing in again. Accounts have one home, so a change to sign-in is made once instead of in every app.
+
+I built the first version on my own in one sprint.
+
+## What I learned
+
+**Test sign-in where it will run.** Domains and cookies are part of the feature, and `localhost` hides the problems.
+
+**Design signing out at the same time as signing in.** Every place that stores a session is a place that has to forget it.
