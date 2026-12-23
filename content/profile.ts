@@ -134,6 +134,11 @@ export const jobs: Job[] = [
         part: "One of two frontend developers.",
         result: "Delivered in one sprint.",
       },
+      {
+        name: "D3 charts",
+        part: "Built the chart components with D3.",
+        result: "Reused by other features.",
+      },
     ],
   },
 ];
