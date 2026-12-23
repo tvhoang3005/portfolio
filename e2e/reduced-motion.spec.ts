@@ -265,5 +265,5 @@ test("hero shows in its final state with prefers-reduced-motion: reduce", async 
       return { opacity, transform };
     }),
   );
-  expect(lines).toEqual(Array(4).fill({ opacity: "1", transform: "none" }));
+  expect(lines).toEqual(Array(5).fill({ opacity: "1", transform: "none" }));
 });
