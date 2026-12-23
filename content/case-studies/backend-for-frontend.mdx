@@ -1,0 +1,110 @@
+---
+title: "Backend for Frontend: one place to absorb API changes"
+summary: At Persol, a thin server layer sat between our web apps and their APIs. When an API changed its schema, I could fix it there and leave the UI alone.
+overview:
+  problem: A frontend that calls APIs directly exposes their endpoints and depends on the exact shape of their data.
+  approach: Next.js API routes sat in between. They hid the endpoints, validated the data with Zod and translated it into the shape the UI needed.
+  result: When an API changed its schema and broke a web app, the fix stayed in the translation layer. The UI did not change.
+role: Senior Frontend Developer
+period:
+  start: 2022-10
+  end: 2024-06
+stack: [TypeScript, React, Next.js, REST, Zod, Jest]
+tags: [Architecture, API design]
+---
+
+## Context
+
+At Persol Tech Studio I worked on several web projects, including Miraiz, hipro and Parsing. Almost all of them had the same layer between the frontend and the REST APIs: a Backend for Frontend, or BFF.
+
+A BFF is a small server layer that exists for one frontend. It does not own the data or the business rules. Its job is to give the UI what it needs, in a form that is easy to use.
+
+That makes it different from an API gateway, which is one shared entrance for every client. A gateway handles what they all need, such as routing and rate limits. A BFF handles what one frontend needs.
+
+The projects had this layer from the start. I wrote API routes in it, the frontend code that called them, and the tests.
+
+## Problem
+
+A frontend can call an API directly, and for a small app that is often fine. It has two costs.
+
+**The browser sees everything.** Each endpoint that the browser calls is visible in its network tab.
+
+**The UI depends on someone else's data.** An API is shaped around its own system, not around a page. If components read its fields directly, a renamed field can break every component that uses it.
+
+## Approach
+
+The browser called only our own Next.js server. API routes there called the REST APIs, checked the data and translated it for the UI.
+
+<Figure
+  src="/case-studies/backend-for-frontend.svg"
+  alt="The UI calls API routes on the Next.js server. The routes validate and translate the data, and they call the REST APIs. When an API changes, only the routes change."
+  width={560}
+  height={330}
+  caption="The UI knows one server, and only that server knows the APIs"
+/>
+
+### Hide the endpoints
+
+The addresses of the APIs stayed on the server. The browser saw our own routes and nothing behind them.
+
+### Validate the data
+
+TypeScript checks the code, but it cannot check what arrives over the network. We used Zod, which checks real data against a schema while the app runs.
+
+### Translate it for the UI
+
+The API's names and structure stopped at this layer. After it, the data followed the frontend's own conventions. This made-up example shows the idea, not the real code:
+
+```ts
+import { z } from "zod";
+
+// What the API sends.
+const apiArticle = z.object({
+  article_id: z.number(),
+  title_text: z.string(),
+  published_at: z.string(),
+});
+
+// What the UI uses.
+type Article = { id: string; title: string; publishedAt: string };
+
+export function toArticle(data: unknown): Article {
+  const article = apiArticle.parse(data);
+
+  return {
+    id: String(article.article_id),
+    title: article.title_text,
+    publishedAt: article.published_at,
+  };
+}
+```
+
+If the API renames `title_text`, two lines change here. Every component still reads `title`.
+
+### Test it without the real API
+
+I wrote the tests with Jest and mocked the APIs. A mock makes it easy to test the cases that a real API rarely shows, such as a missing field or a failed request.
+
+## Trade-offs
+
+**One more step for each request.** Data passes through another server before it reaches the page. The layer has to stay thin.
+
+**More code to maintain.** Each new field has to be added to the schema and to the translation, even when the UI uses it unchanged.
+
+**Hidden is not the same as secure.** People can still call the API routes themselves. Hiding an endpoint reduces what is exposed, but it does not replace checking who is calling and what they may do.
+
+**One layer per frontend.** A second frontend, such as a mobile app, may need different data and a BFF of its own. Then the two layers have to agree on what the same data means.
+
+**A tempting place for business rules.** Logic that belongs to the API is easy to add here, and then it lives in two places.
+
+## Result
+
+The layer proved its worth when an API changed its schema and a web app broke. I fixed the translation, and the data that reached the UI had the same shape as before. No component had to change.
+
+## What I learned
+
+**Decide where a change should stop.** APIs change. The useful question is how far into the code each change can travel.
+
+**Types are a promise, not a check.** Data from another system needs checking when it arrives, however good the types look.
+
+**A mock only knows the old API.** Tests with mocked data keep passing after the real API changes. They protect the translation, not the agreement between two systems.

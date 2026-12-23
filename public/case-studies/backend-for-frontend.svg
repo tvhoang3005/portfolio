@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" text-anchor="middle">
+  <style>
+    .page { fill: #fbf7f1 }
+    .box { fill: #f1e8db; stroke: #6d6760 }
+    .key { fill: #a8461f }
+    .text { fill: #1d1b18 }
+    .on-key { fill: #ffffff }
+    .arrow { stroke: #6d6760; fill: none; stroke-width: 2 }
+    .rule { stroke: #ddd3c5 }
+    .title { font-size: 21px; font-weight: 600; text-anchor: start }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #28241f }
+      .box { fill: #2e2923; stroke: #a3998b }
+      .key { fill: #e0814f }
+      .text { fill: #efe6d6 }
+      .on-key { fill: #1b120d }
+      .arrow { stroke: #a3998b }
+      .rule { stroke: #4f473d }
+    }
+  </style>
+  <rect class="page" width="560" height="330" />
+
+  <g class="box">
+    <rect x="20" y="123" width="120" height="84" rx="8" />
+    <rect x="420" y="40" width="120" height="84" rx="8" />
+    <rect x="420" y="206" width="120" height="84" rx="8" />
+  </g>
+  <rect class="key" x="188" y="101" width="184" height="128" rx="8" />
+  <g class="text">
+    <text x="80" y="171">UI</text>
+    <text x="480" y="88">REST API</text>
+    <text x="480" y="254">REST API</text>
+  </g>
+  <g class="on-key">
+    <text x="280" y="139" font-weight="600">API routes</text>
+    <text x="280" y="172">Validate</text>
+    <text x="280" y="199">Translate</text>
+  </g>
+  <path class="arrow" d="M144 165h38m-7-6 7 6-7 6M376 165h20M396 82v166M396 82h18m-7-6 7 6-7 6M396 248h18m-7-6 7 6-7 6" />
+</svg>
