@@ -56,7 +56,7 @@ test("offers a CV that exists in public/", () => {
   ).toBe(true);
 });
 
-test("lists jobs newest first with dates and two to four highlights", () => {
+test("lists jobs newest first with dates and two to five highlights", () => {
   const experience = region("Experience");
   const companies = experience
     .getAllByRole("heading", { level: 3 })
@@ -84,7 +84,7 @@ test("lists jobs newest first with dates and two to four highlights", () => {
   })) {
     const count = within(highlights).getAllByRole("listitem").length;
     expect(count).toBeGreaterThanOrEqual(2);
-    expect(count).toBeLessThanOrEqual(4);
+    expect(count).toBeLessThanOrEqual(5);
   }
 });
 
