@@ -13,7 +13,7 @@ export const profile = {
   role: "Senior Frontend Engineer",
   location: "Ho Chi Minh City, Vietnam",
   summary:
-    "I keep high-traffic React and React Native codebases shippable—retiring legacy stacks, hardening SLOs, and owning product slices from spec to rollout.",
+    "I keep high-traffic React and React Native codebases shippable by retiring legacy stacks, hardening SLOs, and owning product slices from spec to rollout.",
   cv: "/hoang-truong-cv.pdf",
 };
 
