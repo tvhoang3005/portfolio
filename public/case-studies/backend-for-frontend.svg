@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 482" width="560" height="482" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" text-anchor="middle">
+  <style>
+    .page { fill: #fbf7f1 }
+    .box { fill: #f1e8db; stroke: #6d6760 }
+    .key { fill: #a8461f }
+    .text { fill: #1d1b18 }
+    .on-key { fill: #ffffff }
+    .arrow { stroke: #6d6760; fill: none; stroke-width: 2 }
+    .rule { stroke: #ddd3c5 }
+    .frame { stroke: #6d6760; fill: none; stroke-dasharray: 6 6 }
+    .title { font-size: 21px; font-weight: 600; text-anchor: start }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #28241f }
+      .box { fill: #2e2923; stroke: #a3998b }
+      .key { fill: #e0814f }
+      .text { fill: #efe6d6 }
+      .on-key { fill: #1b120d }
+      .arrow { stroke: #a3998b }
+      .rule { stroke: #4f473d }
+      .frame { stroke: #a3998b }
+    }
+  </style>
+  <rect class="page" width="560" height="482" />
+
+  <rect class="frame" x="20" y="97" width="520" height="288" rx="14" />
+  <text class="text title" x="300" y="152">BFF on the server</text>
+  <g class="box">
+    <rect x="40" y="20" width="180" height="58" rx="8" />
+    <rect x="40" y="116" width="180" height="58" rx="8" />
+    <rect x="40" y="212" width="180" height="58" rx="8" />
+    <rect x="40" y="308" width="180" height="58" rx="8" />
+    <rect x="40" y="404" width="180" height="58" rx="8" />
+  </g>
+  <g class="key">
+    <rect x="300" y="212" width="220" height="58" rx="8" />
+    <rect x="300" y="308" width="220" height="58" rx="8" />
+  </g>
+  <g class="text">
+    <text x="130" y="56">UI</text>
+    <text x="130" y="152">API route</text>
+    <text x="130" y="248">Controller</text>
+    <text x="130" y="344">Services</text>
+    <text x="130" y="440">REST APIs</text>
+  </g>
+  <g class="on-key">
+    <text x="410" y="248">Translate request</text>
+    <text x="410" y="344">Translate response</text>
+  </g>
+  <path class="arrow" d="M130 82v28m-6-7 6 7 6-7M130 178v28m-6-7 6 7 6-7M130 274v28m-6-7 6 7 6-7M130 370v28m-6-7 6 7 6-7M224 241h70m-7-6 7 6-7 6M224 337h70m-7-6 7 6-7 6" />
+</svg>
