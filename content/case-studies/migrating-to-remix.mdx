@@ -1,0 +1,74 @@
+---
+title: "Moving partner pages from React to Remix in two sprints"
+summary: Our React pages were rendered in the browser. I moved every page in the Partnerships domain to Remix, for server-side rendering and better SEO.
+overview:
+  problem: Pages were rendered in the browser, which is a weak start for SEO.
+  approach: I helped plan the migration, investigated how AI could support it, and moved my domain's pages step by step.
+  result: Every page in the Partnerships domain moved to Remix in two sprints.
+role: Senior Frontend Developer
+period:
+  start: 2024-06
+stack: [TypeScript, React, Remix]
+tags: [Migration, AI-assisted]
+steps:
+  - Plan the migration
+  - Work out where AI can help
+  - Move the pages part by part
+  - Test and deploy
+---
+
+## Context
+
+I own the Partnerships domain of an Australian online marketplace. Its web pages were part of a React app, and the platform was moving to Remix, a framework built on React.
+
+I took part in planning the migration, and I was responsible for moving the pages of my own domain.
+
+## Problem
+
+The React app rendered its pages in the browser. The server sends an almost empty page, and the content appears once the JavaScript has loaded and run.
+
+That is a weak start for SEO. Search engines read a page most reliably when the content is already in the HTML. Visitors also wait longer for the first content, above all on a slow phone.
+
+We wanted server-side rendering: the server sends a page that already has its content.
+
+## Approach
+
+<Figure
+  src="/case-studies/migrating-to-remix.svg"
+  alt="Before: the browser gets an empty page, loads the JavaScript, and then shows the content. After: the server renders the page, and the browser shows the content at once."
+  width={560}
+  height={400}
+  caption="What the visitor waits for, before and after"
+/>
+
+### Plan before moving
+
+Remix is still React, so most components can stay. What changes is around them: how a page gets its data, and which code runs on the server. That made the plan about pages and data more than about components.
+
+### Let AI do the repetitive part
+
+A migration repeats the same kinds of change on every page, which suits AI tools. I investigated how to use them to support the work.
+
+The repetition is what they are good at. Whether a page still does what it should is a separate question, and tests and reviews have to answer it.
+
+### Move part by part
+
+I moved the pages in parts, not in one large release. Each part was small enough to test and deploy before the next one started.
+
+## Trade-offs
+
+**Two setups for a while.** Moving in parts means that old and new pages exist side by side until the last one has moved.
+
+**Code now runs in two places.** With server-side rendering, a component runs on the server and in the browser. Code that expects a browser, such as `window`, needs more care.
+
+**Moving, not redesigning.** Changing the pages at the same time would have been tempting. It would also have made it hard to tell whether a problem came from the move or from the new design.
+
+## Result
+
+All pages in the Partnerships domain moved to Remix in two sprints, and they now render on the server.
+
+## What I learned
+
+**A framework change is mostly about data.** The components came along. How each page gets its data needed the most thought.
+
+**AI speeds up the repetition, not the decisions.** It helps most once the plan is clear and there are tests to check the result.

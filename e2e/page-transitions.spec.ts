@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const slug = "config-over-code";
+/** The first case study on the home page, whose row starts open. */
+const slug = "braze-partner-offers";
 const detail = `/case-studies/${slug}`;
 const titleName = `case-study-${slug}`;
 

@@ -1,0 +1,78 @@
+---
+title: "Perks: partner offers that marketing can change without code"
+summary: The product had no place for partner offers. I led Perks on web and mobile, with content that the marketing team controls in Braze.
+overview:
+  problem: The product had no partner offers, and their content would change too often to keep in code.
+  approach: I led the work from investigation to implementation. Braze holds the content, and the web and mobile apps decide where and how it shows.
+  result: Marketing updates offers without a code change. Perks helped the Partnerships domain beat its 2026 commercial target.
+role: Senior Frontend Developer
+period:
+  start: 2024-06
+stack: [TypeScript, React, Remix, React Native, Braze]
+tags: [Product, Integration]
+---
+
+## Context
+
+I own the Partnerships domain of an Australian online marketplace. Its partners are other companies, and many of them have deals for the tradies who use the product.
+
+Perks is where tradies find those deals, in the Remix web app and the React Native app. I led it from investigation to implementation.
+
+## Problem
+
+Before Perks, the product did not show partner offers at all.
+
+Building a page for them was not the hard part. Offers change all the time: a deal starts, its text changes, and it ends. With the content in code, every one of those changes would need a developer, a review and a release. On mobile, it could also wait for an app update.
+
+The people who know the offers best are in marketing, not in engineering. They needed to change the content themselves.
+
+## Approach
+
+I split the work between two owners. Marketing owns the content in Braze, a platform for customer messages. The apps own the places where it shows, and how it looks there.
+
+<Figure
+  src="/case-studies/braze-partner-offers.svg"
+  alt="Marketing edits an offer in Braze. Braze sends it to the Remix web app and to the React Native app. No code change is needed."
+  width={560}
+  height={330}
+  caption="One change in Braze reaches both apps"
+/>
+
+### Two kinds of content
+
+Braze has more than one way to deliver content into an app. I used two, because offers come in two kinds:
+
+- **Content cards** for most partner offers. They work as a list that a tradie can browse.
+- **Banners** for what matters today, such as Today's Deals. Each one fills a fixed place on a page.
+
+### The same offers on web and mobile
+
+The two apps have different code, but a tradie should find the same offers in both. With Braze as the one source, marketing does not have to publish an offer twice.
+
+### Finding the missing banners
+
+At one point, some banners did not appear. I traced it to a limit in Braze: an app can only ask for 10 banner placements at a time. I fixed it within the week.
+
+### Making it last
+
+I wrote end-to-end tests for Perks, and a guide to the Braze integration for the rest of the team.
+
+## Trade-offs
+
+**Less control in code.** Content that changes without a release also changes without a code review. That is the point of the design, but it means that the apps cannot assume what an offer will contain.
+
+**A dependency on another platform.** Its limits become our limits, as the missing banners showed.
+
+**Two ways to show an offer.** Content cards and banners each need their own code. One of them would have been simpler, but a list and a fixed place on a page are different jobs.
+
+## Result
+
+Marketing creates and changes offers in Braze, and they show on web and mobile without a code change.
+
+Perks helped the Partnerships domain beat its 2026 commercial target.
+
+## What I learned
+
+**Ask who will change it.** How often content changes, and who changes it, says more about where it belongs than how it looks.
+
+**Learn the limits of a platform early.** A limit is easy to design for, and hard to guess when content goes missing.

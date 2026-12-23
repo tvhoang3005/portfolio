@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" text-anchor="middle">
+  <style>
+    .page { fill: #fbf7f1 }
+    .box { fill: #f1e8db; stroke: #6d6760 }
+    .key { fill: #a8461f }
+    .text { fill: #1d1b18 }
+    .on-key { fill: #ffffff }
+    .arrow { stroke: #6d6760; fill: none; stroke-width: 2 }
+    .rule { stroke: #ddd3c5 }
+    .title { font-size: 21px; font-weight: 600; text-anchor: start }
+    @media (prefers-color-scheme: dark) {
+      .page { fill: #28241f }
+      .box { fill: #2e2923; stroke: #a3998b }
+      .key { fill: #e0814f }
+      .text { fill: #efe6d6 }
+      .on-key { fill: #1b120d }
+      .arrow { stroke: #a3998b }
+      .rule { stroke: #4f473d }
+    }
+  </style>
+  <rect class="page" width="560" height="400" />
+
+  <text class="text title" x="20" y="44">Before: rendered in the browser</text>
+  <g class="box">
+    <rect x="20" y="70" width="152" height="84" rx="8" />
+    <rect x="204" y="70" width="152" height="84" rx="8" />
+    <rect x="388" y="70" width="152" height="84" rx="8" />
+  </g>
+  <g class="text">
+    <text x="96" y="106">Empty</text><text x="96" y="131">page</text>
+    <text x="280" y="106">Load the</text><text x="280" y="131">JavaScript</text>
+    <text x="464" y="106">Content</text><text x="464" y="131">shows</text>
+  </g>
+  <path class="arrow" d="M176 112h22m-7-6 7 6-7 6M360 112h22m-7-6 7 6-7 6" />
+
+  <path class="rule" d="M20 200h520" />
+
+  <text class="text title" x="20" y="250">After: rendered on the server</text>
+  <rect class="key" x="20" y="276" width="336" height="84" rx="8" />
+  <g class="box">
+    <rect x="388" y="276" width="152" height="84" rx="8" />
+  </g>
+  <g class="text">
+    <text x="464" y="312">Content</text><text x="464" y="337">shows</text>
+  </g>
+  <text class="on-key" x="188" y="324">Server sends the full page</text>
+  <path class="arrow" d="M360 318h22m-7-6 7 6-7 6" />
+</svg>
