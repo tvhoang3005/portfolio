@@ -42,10 +42,15 @@ export const jobs: Job[] = [
     highlights: [
       "Own the Partnerships domain of an Australian online marketplace, across the React/Remix web platform, the React Native app and internal admin tools.",
       "Migrated the Partnerships React app to the Remix framework, from evaluating solutions and planning through to testing and deployment.",
-      "Led Perks from investigation to implementation, integrating Braze banners and content cards into the Remix web app and the React Native app to show partner offers.",
       "Build and maintain end-to-end tests with Cypress and Maestro that protect critical user flows.",
     ],
     achievements: [
+      {
+        name: "Perks",
+        part: "Led it from investigation to implementation, integrating Braze banners and content cards into the Remix web app and the React Native app to show partner offers.",
+        result:
+          "Helped the Partnerships domain beat its 2026 commercial target.",
+      },
       {
         name: "$500 Perk Bonus",
         part: "Delivered 20 of the epic's 34 tickets, across web, admin and API.",
