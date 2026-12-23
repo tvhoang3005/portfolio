@@ -171,6 +171,17 @@ export const skills = [
     items: ["Redux", "React Query", "SWR", "Jotai", "REST", "GraphQL"],
   },
   {
+    area: "UI",
+    items: [
+      "Ant Design",
+      "MUI",
+      "Tailwind CSS",
+      "styled-components",
+      "Sass",
+      "D3",
+    ],
+  },
+  {
     area: "Testing",
     items: [
       "Vitest",
@@ -182,14 +193,6 @@ export const skills = [
   },
   {
     area: "Delivery",
-    items: [
-      "GitHub Actions",
-      "Vite",
-      "Webpack",
-      "SonarQube",
-      "LaunchDarkly",
-      "GrowthBook",
-    ],
+    items: ["GitHub Actions", "Vite", "Webpack", "SonarQube"],
   },
-  { area: "AI-assisted", items: ["Claude Code", "GitHub Copilot"] },
 ];
