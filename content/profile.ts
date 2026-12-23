@@ -136,8 +136,8 @@ export const jobs: Job[] = [
       },
       {
         name: "D3 charts",
-        part: "Built the chart components with D3.",
-        result: "Reused by other features.",
+        part: "Built interactive bar and pie charts with D3 for the test marking page.",
+        result: "The bar chart was reused in the testing app.",
       },
     ],
   },
