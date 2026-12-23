@@ -50,7 +50,7 @@ export default async function CaseStudyPage({
   return (
     <PageTransition>
       <article>
-        <header className="bg-violet-band py-12 text-on-violet-band focus-ring-current sm:py-16 lg:py-20">
+        <header className="bg-peach-band py-12 sm:py-16 lg:py-20">
           <Container>
             <CaseStudyTitle slug={study.slug}>
               <div className="max-w-title">
@@ -61,7 +61,7 @@ export default async function CaseStudyPage({
             <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 text-small lg:grid-cols-5">
               {facts.map(({ label, value }) => (
                 <div key={label}>
-                  <dt className="text-on-violet-band-muted">{label}</dt>
+                  <dt className="text-foreground-soft">{label}</dt>
                   <dd className="font-bold">{value}</dd>
                 </div>
               ))}
@@ -75,7 +75,7 @@ export default async function CaseStudyPage({
                   <li key={step} className="leading-snug font-bold">
                     <span
                       aria-hidden="true"
-                      className="mb-2 block font-display text-heading-2 font-black text-amber-band"
+                      className="mb-2 block font-display text-heading-2 font-black text-accent"
                     >
                       {index + 1}
                     </span>

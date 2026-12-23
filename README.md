@@ -34,7 +34,8 @@ CI runs all of these on every pull request, with `format:check` instead of `form
 ## Layout and colour
 
 - Wrap page content in `Container`, which sets the maximum width and side padding. Coloured bands go outside it, so they fill the screen.
-- Add `focus-ring-current` to a coloured band, because the accent focus ring doesn't show there.
+- There are three themes: light, reader and dark. Light and dark follow the system until the visitor chooses. A new colour needs a `light-dark()` value and a reader value, both in `app/globals.css`.
+- Text on a tint or a band needs `text-foreground` or `text-foreground-soft`. `text-muted` has too little contrast there.
 - Each job in `content/profile.ts` has a `tone`, its colour in the career calendar.
 - The home page shows each case study's `overview` from its frontmatter. `steps` is optional and shows under the title on the case study's page.
 

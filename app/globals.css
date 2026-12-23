@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Dark can be the visitor's choice or the system's. Reader is always a choice. */
+@custom-variant dark {
+  :root[data-theme="dark"] & {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant reader (:root[data-theme="reader"] &);
+
 @theme static {
   /* Remove Tailwind's defaults so only the tokens below generate styles. */
   --color-*: initial;
@@ -9,34 +24,32 @@
   --ease-*: initial;
   --animate-*: initial;
 
-  --color-background: light-dark(#ffffff, #1d1140);
-  --color-surface: light-dark(#f5f2ff, #2b1d57);
-  --color-foreground: light-dark(#1d1140, #f5f2ff);
-  --color-muted: light-dark(#5a4f78, #c0b6e0);
-  --color-border: light-dark(#d9d3ea, #463a70);
-  --color-accent: light-dark(#4b22d6, #a78bff);
+  /* Light and dark. The reader theme is below, in the base layer. */
+  --color-background: light-dark(#f4ebe0, #211e1a);
+  --color-surface: light-dark(#fbf7f1, #2e2923);
+  --color-foreground: light-dark(#1d1b18, #efe6d6);
+  /* Quieter text on tints and bands, where muted has too little contrast. */
+  --color-foreground-soft: light-dark(#34302b, #ddd3c2);
+  --color-muted: light-dark(#6d6760, #a3998b);
+  --color-border: light-dark(#ddd3c5, #342f28);
+  --color-border-strong: light-dark(#c6bbac, #4f473d);
+  --color-accent: light-dark(#a8461f, #ff8a5b);
   /* Accent while hovered or pressed. */
-  --color-accent-strong: light-dark(#3414a0, #cdbcff);
-  --color-on-accent: light-dark(#ffffff, #1d1140);
-
-  --color-button: light-dark(#1d1140, #ffbe1a);
-  --color-button-strong: light-dark(#4b22d6, #ffd86f);
-  --color-on-button: light-dark(#ffffff, #1d1140);
-
-  /* Full-width bands. They look the same in both themes. */
-  --color-violet-band: #4b22d6;
-  --color-on-violet-band: #ffffff;
-  --color-on-violet-band-muted: #d9cfff;
-  --color-amber-band: #ffbe1a;
-  --color-on-amber-band: #1d1140;
-
+  --color-accent-strong: light-dark(#8a3716, #ffab87);
+  --color-on-accent: light-dark(#ffffff, #1b120d);
+  --color-button: light-dark(#a8461f, #e0814f);
+  --color-button-strong: light-dark(#8a3716, #ff8a5b);
+  --color-on-button: light-dark(#ffffff, #1b120d);
+  /* Full-width bands. */
+  --color-peach-band: light-dark(#fcdcbd, #5a4531);
+  --color-green-band: light-dark(#cfe3b2, #3f4c2b);
   /* One colour per job, and its tint behind the job's text. */
-  --color-violet: light-dark(#4b22d6, #a78bff);
-  --color-violet-tint: light-dark(#eeeaff, #33236a);
-  --color-rose: light-dark(#e62e63, #ff7599);
-  --color-rose-tint: light-dark(#ffe9ef, #4a1f4e);
-  --color-amber: light-dark(#ffbe1a, #ffcb45);
-  --color-amber-tint: light-dark(#fff3d1, #43304a);
+  --color-terracotta: light-dark(#d0683a, #e0814f);
+  --color-terracotta-tint: light-dark(#f8d5cf, #5f3a33);
+  --color-blue: light-dark(#2e7191, #6bbbe0);
+  --color-blue-tint: light-dark(#d6e5f6, #344961);
+  --color-amber: light-dark(#e6a700, #ffc93c);
+  --color-amber-tint: light-dark(#fbe5bd, #5a4b30);
 
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
@@ -190,11 +203,6 @@
   }
 }
 
-/* Focus rings in the text colour, for coloured bands where the accent doesn't show. */
-@utility focus-ring-current {
-  --focus-color: currentcolor;
-}
-
 /* Lights up the border around --x and --y, which the component sets from the pointer. */
 @utility spotlight {
   position: relative;
@@ -315,13 +323,38 @@
     color-scheme: dark;
   }
 
+  /* Warmer, dimmer paper for long reads. */
+  :root[data-theme="reader"] {
+    color-scheme: light;
+    --color-background: #ece1c8;
+    --color-surface: #f6efdd;
+    --color-foreground: #2e2418;
+    --color-foreground-soft: #43372a;
+    --color-muted: #66563f;
+    --color-border: #d6c7a6;
+    --color-border-strong: #bfae8a;
+    --color-accent: #96431f;
+    --color-accent-strong: #7a3315;
+    --color-on-accent: #fffaf0;
+    --color-button: #96431f;
+    --color-button-strong: #7a3315;
+    --color-on-button: #fffaf0;
+    --color-peach-band: #efd2b2;
+    --color-green-band: #d0d9b0;
+    --color-terracotta: #b5532c;
+    --color-terracotta-tint: #ecd0c2;
+    --color-blue: #2d6b85;
+    --color-blue-tint: #d3dcdf;
+    --color-amber: #c98d2e;
+    --color-amber-tint: #efd9a6;
+  }
+
   body {
     @apply bg-background text-body text-foreground antialiased;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2;
-    outline-color: var(--focus-color, var(--color-accent));
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 
   @media (prefers-reduced-motion: reduce) {

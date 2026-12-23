@@ -1,10 +1,22 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { currentTheme, setTheme, subscribe } from "@/lib/theme";
+import {
+  currentTheme,
+  nextTheme,
+  setTheme,
+  subscribe,
+  type Theme,
+} from "@/lib/theme";
 
-function flipTheme() {
-  setTheme(currentTheme() === "dark" ? "light" : "dark");
+const labels: Record<Theme, string> = {
+  light: "Light",
+  reader: "Reader",
+  dark: "Dark",
+};
+
+function goToNextTheme() {
+  setTheme(nextTheme(currentTheme()));
 }
 
 let latestTransition: ViewTransition | undefined;
@@ -21,7 +33,7 @@ function switchTheme(button: HTMLElement) {
     !document.startViewTransition ||
     matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
-    flipTheme();
+    goToNextTheme();
     // Applies the new colours before transitions are back on.
     void root.offsetHeight;
     delete root.dataset.themeSwitching;
@@ -32,7 +44,7 @@ function switchTheme(button: HTMLElement) {
   root.style.setProperty("--reveal-x", `${(left + right) / 2}px`);
   root.style.setProperty("--reveal-y", `${(top + bottom) / 2}px`);
 
-  const transition = document.startViewTransition(flipTheme);
+  const transition = document.startViewTransition(goToNextTheme);
   latestTransition = transition;
 
   // Until it ends, the browser sends every press to <html> instead of the button. This
@@ -56,14 +68,17 @@ function switchTheme(button: HTMLElement) {
 }
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, currentTheme, () => "light");
-  const isDark = theme === "dark";
+  const theme = useSyncExternalStore<Theme>(
+    subscribe,
+    currentTheme,
+    () => "light",
+  );
 
   return (
     <button
       type="button"
-      aria-label="Dark theme"
-      aria-pressed={isDark}
+      aria-label={`Theme: ${labels[theme]}`}
+      title={`Switch to ${labels[nextTheme(theme)]}`}
       onPointerDown={() => {
         pressHandled = false;
       }}
@@ -76,16 +91,29 @@ export function ThemeToggle() {
       }}
       className="inline-flex size-11 items-center justify-center rounded-control text-foreground transition hover:bg-surface active:scale-98"
     >
+      {/* CSS picks the icon, so the right one shows before the page hydrates. */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 20 20"
+        viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
-        className="size-5"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-6"
       >
-        <circle cx="10" cy="10" r="7.25" />
-        <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor" />
+        <g className="dark:hidden reader:hidden">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4" />
+        </g>
+        <path
+          d="M12 7v14M12 7a4 4 0 0 0-4-4H2v15h7a3 3 0 0 1 3 3 3 3 0 0 1 3-3h7V3h-6a4 4 0 0 0-4 4Z"
+          className="hidden reader:block"
+        />
+        <path
+          d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+          className="hidden dark:block"
+        />
       </svg>
     </button>
   );

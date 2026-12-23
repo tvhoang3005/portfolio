@@ -2,7 +2,12 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.use({ colorScheme: "light" });
 
-const toggle = (page: Page) => page.getByRole("button", { name: "Dark theme" });
+const themes = ["Light", "Reader", "Dark"];
+/** Checks the theme after this many switches, starting from light. */
+const expectSwitches = (page: Page, count: number) =>
+  expect(toggle(page)).toHaveAccessibleName(`Theme: ${themes[count % 3]}`);
+
+const toggle = (page: Page) => page.getByRole("button", { name: /^Theme: / });
 
 /** Pauses the circle on its first frame. Call it before the click, so it can't start too late. */
 const pauseReveal = (page: Page) =>
@@ -72,8 +77,8 @@ for (const input of ["mouse", "keyboard"]) {
 
     await finishReveal(page);
     await settled(page);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "reader");
+    await expectSwitches(page, 1);
   });
 }
 
@@ -84,12 +89,14 @@ test("quick clicks each switch the theme", async ({ page }) => {
   const { x, y, width, height } = (await toggle(page).boundingBox())!;
   const click = () => page.mouse.click(x + width / 2, y + height / 2);
 
+  let switches = 0;
   for (const pause of [30, 200]) {
     await click();
     await page.waitForTimeout(pause);
     await click();
     await settled(page);
-    await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
+    switches += 2;
+    await expectSwitches(page, switches);
   }
 
   await click();
@@ -98,7 +105,7 @@ test("quick clicks each switch the theme", async ({ page }) => {
   await page.waitForTimeout(50);
   await click();
   await settled(page);
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
+  await expectSwitches(page, switches + 3);
   expect(errors).toEqual([]);
 });
 
@@ -114,7 +121,7 @@ test("a press that outlasts the reveal still switches the theme", async ({
   await page.mouse.down();
   await settled(page);
   await page.mouse.up();
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
+  await expectSwitches(page, 2);
   await settled(page);
 });
 
@@ -146,11 +153,11 @@ test.describe("on a touch screen", () => {
       // Leaves time for a second, unwanted switch.
       await page.waitForTimeout(600);
       await settled(page);
-      await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
+      await expectSwitches(page, 2);
 
       await page.touchscreen.tap(point.x, point.y);
       await settled(page);
-      await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
+      await expectSwitches(page, 3);
     });
   }
 });
@@ -165,7 +172,7 @@ test("a click elsewhere during the reveal doesn't switch the theme", async ({
   await page.mouse.click(300, 400);
   await finishReveal(page);
   await settled(page);
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
+  await expectSwitches(page, 1);
 });
 
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
@@ -217,4 +224,32 @@ test("other view transitions don't use the circle", async ({ page }) => {
   const animations = await reveal;
   expect(animations.length).toBeGreaterThan(0);
   expect(animations.map(({ from }) => from).filter(Boolean)).toEqual([]);
+});
+
+test("reader looks the same whatever the system's theme is", async ({
+  page,
+}) => {
+  const look = async (colorScheme: "light" | "dark") => {
+    await page.emulateMedia({ colorScheme });
+    return page.evaluate(() => {
+      const { colorScheme, backgroundColor, color } = getComputedStyle(
+        document.body,
+      );
+      const icons = [...document.querySelectorAll("header svg > *")].map(
+        (icon) => getComputedStyle(icon).display,
+      );
+      return { colorScheme, backgroundColor, color, icons };
+    });
+  };
+  await page.addInitScript(() => localStorage.setItem("theme", "reader"));
+  await page.goto("/");
+
+  const onLight = await look("light");
+  expect(onLight.colorScheme).toBe("light");
+  expect(onLight.icons.map((display) => display !== "none")).toEqual([
+    false,
+    true,
+    false,
+  ]);
+  expect(await look("dark")).toEqual(onLight);
 });

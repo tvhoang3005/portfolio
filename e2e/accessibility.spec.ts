@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { expectAccessible } from "./axe";
 import { pages } from "./pages.mjs";
+import { openWithTheme, themes } from "./themes";
 
 const viewports = {
   phone: { width: 360, height: 740 },
@@ -8,12 +9,13 @@ const viewports = {
 };
 
 for (const [device, viewport] of Object.entries(viewports)) {
-  for (const colorScheme of ["light", "dark"] as const) {
-    test.describe(`${device}, ${colorScheme}`, () => {
-      test.use({ viewport, colorScheme });
+  for (const theme of themes) {
+    test.describe(`${device}, ${theme}`, () => {
+      test.use({ viewport });
 
       for (const path of [...pages, "/not-a-page"]) {
         test(`${path} has no accessibility violations`, async ({ page }) => {
+          await openWithTheme(page, theme);
           const response = await page.goto(path);
           expect(response?.status()).toBe(pages.includes(path) ? 200 : 404);
 

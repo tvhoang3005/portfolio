@@ -10,7 +10,7 @@ const variants: Record<Variant, string> = {
   primary:
     "border-button bg-button text-on-button not-disabled:hover:border-button-strong not-disabled:hover:bg-button-strong",
   secondary:
-    "border-border bg-background text-foreground not-disabled:hover:border-muted not-disabled:hover:bg-surface",
+    "border-border-strong bg-background text-foreground not-disabled:hover:border-muted not-disabled:hover:bg-surface",
 };
 
 type ButtonProps = Omit<ComponentProps<"button">, "className" | "style"> & {

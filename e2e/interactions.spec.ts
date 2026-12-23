@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectAccessible } from "./axe";
 import { pages } from "./pages.mjs";
+import { openWithTheme, themes } from "./themes";
 
 // Keeps transitions short; look() waits for them to end.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
@@ -255,12 +256,12 @@ const caseStudy = pages.find((path) => path.startsWith("/case-studies/"));
 if (!caseStudy) throw new Error("The sitemap lists no case study");
 
 for (const path of ["/", "/case-studies", caseStudy, "/not-a-page"]) {
-  for (const colorScheme of ["light", "dark"] as const) {
-    test(`${path}: every link and button reacts and keeps its contrast, ${colorScheme}`, async ({
+  for (const theme of themes) {
+    test(`${path}: every link and button reacts and keeps its contrast, ${theme}`, async ({
       page,
     }) => {
       test.slow();
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await openWithTheme(page, theme);
       await page.goto(path);
       // A press must not navigate away.
       await page.evaluate(() =>
