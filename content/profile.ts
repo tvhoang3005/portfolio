@@ -30,6 +30,7 @@ export const jobs: Job[] = [
     start: "2024-06",
     highlights: [
       "Own the Partnerships domain of an Australian online marketplace, across the React/Remix web platform, the React Native app and internal admin tools.",
+      "Migrated the Partnerships React app to the Remix framework, from evaluating solutions and planning through to testing and deployment.",
       "Lead platform modernization: Node.js and Yarn upgrades, and the feature-flag migration from LaunchDarkly to GrowthBook.",
       "Build and maintain end-to-end tests with Cypress and Maestro that protect critical user flows.",
     ],
