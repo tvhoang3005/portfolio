@@ -24,6 +24,9 @@ npm-debug.log*
 # vercel
 .vercel
 
+# job applications: private, never commit
+/applications/
+
 # claude code worktrees
 .claude/worktrees/
 
