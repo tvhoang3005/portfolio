@@ -4,7 +4,7 @@ summary: Four enrolment and verification flows still ran on a legacy platform. I
 overview:
   problem: Four enrolment and verification flows were trapped on a legacy platform.
   approach: I moved the flows to the current stack and deleted the old code only after that. The old path was the safety net, so it went last.
-  result: Migrated to the current stack and deleted the legacy surface.
+  result: Moved all four to the current stack and removed about 25,000 lines.
 role: Senior Frontend Developer
 period:
   start: 2024-06
@@ -19,7 +19,7 @@ steps:
 
 ## Context
 
-I work on an Australian online marketplace. Four of its enrolment and verification flows still ran on a legacy platform: an older system, separate from the current stack.
+I work on an Australian online marketplace. Four of its enrolment and verification flows still ran on a legacy platform: an older system, separate from the current stack. They were three enrolment pages and the ID verification page.
 
 Enrolment and verification are steps on the way to something else. If one breaks, the user can be stuck.
 
@@ -73,7 +73,7 @@ Leaving the old platform alone would have been the cheapest choice in the short 
 
 ## Result
 
-All four flows run on the current stack, and the old code is gone. There is one place to change, test and fix them.
+All four flows run on the current stack, and the old code is gone: about 25,000 lines, including generated files. There is one place to change, test and fix them.
 
 ## What I learned
 
