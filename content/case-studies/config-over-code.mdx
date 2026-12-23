@@ -2,9 +2,9 @@
 title: "Config over code: moving partner consent settings into an API"
 summary: Every new partner needed a code change for its consent settings. I moved them into an API, so partners now launch through configuration.
 overview:
-  problem: Every new partner needed a code change for its consent settings, then a review and a release.
+  problem: Every new partner needed a code change and review cycle.
   approach: I moved the settings into an API. The code keeps the behaviour, and the API returns the values for each partner.
-  result: New partners launch through configuration. Their consent settings no longer need a frontend code change or a release.
+  result: 6 partners onboarded with zero redeployments.
 role: Senior Frontend Developer
 period:
   start: 2024-06
@@ -74,7 +74,7 @@ Tidying the settings into one file would have been cheaper. It would have made e
 
 ## Result
 
-New partners launch through configuration. Their consent settings no longer need a frontend code change or a release.
+Six partners have been onboarded with zero redeployments. New partners launch through configuration. Their consent settings no longer need a frontend code change or a release.
 
 Engineering time goes to changes in how consent works, not to repeating the same edit each time a partner joins.
 

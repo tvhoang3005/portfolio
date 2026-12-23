@@ -81,7 +81,7 @@ test("footer links to email, GitHub, LinkedIn and the CV", () => {
     .map((link) => [link.textContent, link.getAttribute("href")]);
 
   expect(links).toEqual([
-    ["tvhoang3005@gmail.com", "mailto:tvhoang3005@gmail.com"],
+    ["Send an email", "mailto:tvhoang3005@gmail.com"],
     ["GitHub", "https://github.com/tvhoang3005"],
     ["LinkedIn", "https://linkedin.com/in/hoang-truong-349128204"],
     ["Download CV (PDF)", "/hoang-truong-cv.pdf"],

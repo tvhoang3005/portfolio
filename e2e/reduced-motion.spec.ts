@@ -235,10 +235,11 @@ test("hero lines fade up one after another", async ({ page }) => {
     }),
   );
   expect(lines).toEqual(
-    [0, 70, 140, 210].map((delay) => ({ animation: "fade-up", delay })),
+    [0, 70, 140, 210, 280].map((delay) => ({ animation: "fade-up", delay })),
   );
   await expect(heroLines(page)).toHaveText([
     profile.name,
+    `also known as ${profile.alias}`,
     `${profile.role} in ${profile.location}`,
     profile.summary,
     "Download CV (PDF)",
@@ -264,5 +265,5 @@ test("hero shows in its final state with prefers-reduced-motion: reduce", async 
       return { opacity, transform };
     }),
   );
-  expect(lines).toEqual(Array(4).fill({ opacity: "1", transform: "none" }));
+  expect(lines).toEqual(Array(5).fill({ opacity: "1", transform: "none" }));
 });

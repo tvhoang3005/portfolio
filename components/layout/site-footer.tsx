@@ -1,3 +1,4 @@
+import { CopyEmail } from "@/components/layout/copy-email";
 import { Container, Link } from "@/components/ui";
 import { profile } from "@/content/profile";
 import { email, profileLinks } from "@/lib/site";
@@ -6,10 +7,11 @@ export function SiteFooter() {
   return (
     <footer className="bg-green-band py-12 sm:py-20">
       <Container>
-        <p className="font-display text-contact font-black tracking-heading wrap-anywhere">
-          <Link href={`mailto:${email}`}>{email}</Link>
-        </p>
+        <CopyEmail />
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-4 font-bold">
+          <li>
+            <Link href={`mailto:${email}`}>Send an email</Link>
+          </li>
           {profileLinks.map(({ href, label }) => (
             <li key={href}>
               <Link href={href}>{label}</Link>

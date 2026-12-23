@@ -10,10 +10,11 @@ export type Job = Period & {
 
 export const profile = {
   name: "Hoang Truong",
+  alias: "Jordan",
   role: "Senior Frontend Engineer",
   location: "Ho Chi Minh City, Vietnam",
   summary:
-    "I build large production web and mobile apps in TypeScript and React, and own features from requirements to release.",
+    "I keep high-traffic React and React Native codebases shippable by retiring legacy stacks, hardening SLOs, and owning product slices from spec to rollout.",
   cv: "/hoang-truong-cv.pdf",
 };
 
@@ -60,6 +61,16 @@ export const jobs: Job[] = [
     ],
   },
 ];
+
+/** The skills used most, which stand out in the Skills section. */
+export const mainSkills = new Set([
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Remix",
+  "React Native",
+  "GraphQL",
+]);
 
 export const skills = [
   {
