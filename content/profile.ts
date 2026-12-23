@@ -64,7 +64,7 @@ export const jobs: Job[] = [
       },
       {
         name: "Retiring the legacy platform",
-        part: "Moved three enrolment pages, and co-owned the rest of the move.",
+        part: "Moved three enrolment pages and the ID verification page to the current stack.",
         why: "Nobody could switch the old platform off while a flow still ran on it.",
         result: "About 25,000 lines removed.",
       },
