@@ -43,6 +43,7 @@ export const jobs: Job[] = [
       "Own the Partnerships domain of an Australian online marketplace, across the React/Remix web platform, the React Native app and internal admin tools.",
       "Migrated the Partnerships React app to the Remix framework, from evaluating solutions and planning through to testing and deployment.",
       "Build and maintain end-to-end tests with Cypress and Maestro that protect critical user flows.",
+      "Ran A/B tests with GrowthBook on several features, including the application form and partner job posting, to improve UX and UI based on user data.",
     ],
     achievements: [
       {
@@ -197,6 +198,12 @@ export const skills = [
   },
   {
     area: "Delivery",
-    items: ["GitHub Actions", "Vite", "Webpack", "SonarQube"],
+    items: [
+      "GitHub Actions",
+      "Vite",
+      "Webpack",
+      "SonarQube",
+      "A/B testing (GrowthBook)",
+    ],
   },
 ];
