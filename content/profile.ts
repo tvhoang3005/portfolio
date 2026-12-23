@@ -10,6 +10,7 @@ export type Job = Period & {
 
 export const profile = {
   name: "Hoang Truong",
+  alias: "Jordan",
   role: "Senior Frontend Engineer",
   location: "Ho Chi Minh City, Vietnam",
   summary:

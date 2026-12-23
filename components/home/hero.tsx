@@ -9,6 +9,9 @@ export function Hero() {
           <h1 className="-ml-1 animate-fade-up font-display text-display font-black tracking-display md:col-span-3">
             {profile.name}
           </h1>
+          <p className="mt-5 animate-fade-up text-lead text-muted md:col-span-3">
+            also known as {profile.alias}
+          </p>
           <p className="mt-10 animate-fade-up text-heading-5 font-bold md:col-span-3 lg:mt-14">
             {profile.role} in {profile.location}
           </p>

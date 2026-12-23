@@ -41,6 +41,7 @@ test("introduces the person, role and location", () => {
   expect(
     screen.getByRole("heading", { level: 1, name: "Hoang Truong" }),
   ).toBeInTheDocument();
+  expect(screen.getByText("also known as Jordan")).toBeInTheDocument();
   expect(
     screen.getByText("Senior Frontend Engineer in Ho Chi Minh City, Vietnam"),
   ).toBeInTheDocument();
