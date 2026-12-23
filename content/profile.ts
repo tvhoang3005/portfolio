@@ -115,7 +115,7 @@ export const jobs: Job[] = [
     end: "2022-10",
     highlights: [
       "Defined the frontend architecture, coding conventions and build setup for all frontend projects.",
-      "Led a small sub-team: estimated the roadmap, assigned the work, and trained and mentored junior developers.",
+      "Led a two-person frontend sub-team: estimated the roadmap, split the work, and trained and mentored junior developers.",
       "Built a real-time website builder on GraphQL subscriptions.",
     ],
     achievements: [
