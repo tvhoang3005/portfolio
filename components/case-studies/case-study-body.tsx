@@ -23,6 +23,11 @@ const SECTIONS = [
 
 const highlighting: RehypeShikiOptions = {
   themes: { light: "github-light-default", dark: "github-dark-default" },
+  // The page's own paper instead of white and black. The comment grey is darker to suit it.
+  colorReplacements: {
+    "github-light-default": { "#ffffff": "#fbf7f1", "#6e7781": "#5b636c" },
+    "github-dark-default": { "#0d1117": "#1d1b17" },
+  },
   defaultColor: "light-dark()",
   defaultLanguage: "text",
   fallbackLanguage: "text",
