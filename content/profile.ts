@@ -102,7 +102,7 @@ export const jobs: Job[] = [
       {
         name: "Parsing",
         part: "Planned the work and wrote the frontend.",
-        why: "It lets candidates practise for their interviews.",
+        why: "It let candidates practise for their interviews.",
         result: "Delivered in two sprints, earlier than expected.",
       },
     ],
