@@ -84,7 +84,7 @@ test("footer links to email, GitHub, LinkedIn and the CV", () => {
     ["Send an email", "mailto:tvhoang3005@gmail.com"],
     ["GitHub", "https://github.com/tvhoang3005"],
     ["LinkedIn", "https://linkedin.com/in/hoang-truong-349128204"],
-    ["Download CV (PDF)", "/hoang-truong-cv.pdf"],
+    ["Download CV (PDF)", "/Hoang_Truong_Van_Senior_Frontend_Engineer_CV.pdf"],
   ]);
 });
 

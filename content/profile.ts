@@ -25,7 +25,7 @@ export const profile = {
   location: "Ho Chi Minh City, Vietnam",
   summary:
     "I keep high-traffic React and React Native codebases shippable by retiring legacy stacks, hardening SLOs, and owning product slices from spec to rollout.",
-  cv: "/hoang-truong-cv.pdf",
+  cv: "/Hoang_Truong_Van_Senior_Frontend_Engineer_CV.pdf",
 };
 
 export const about = [
