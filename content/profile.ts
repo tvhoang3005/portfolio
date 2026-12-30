@@ -41,7 +41,7 @@ export const jobs: Job[] = [
     start: "2024-06",
     highlights: [
       "Own the Partnerships domain of an Australian online marketplace, across the React/Remix web platform, the React Native app and internal admin tools.",
-      "Migrated the Partnerships React app to the Remix framework, from evaluating solutions and planning through to testing and deployment.",
+      "Migrated the Partnerships pages from React to Remix in two sprints, and helped build a Claude skill that let AI agents do the repetitive work.",
       "Build and maintain end-to-end tests with Cypress and Maestro that protect critical user flows.",
       "Ran A/B tests with GrowthBook on several features, including the application form and partner job posting, to improve UX and UI based on user data.",
     ],
@@ -122,7 +122,7 @@ export const jobs: Job[] = [
     achievements: [
       {
         name: "Single sign-on",
-        part: "Investigated and built it on my own.",
+        part: "Researched it, presented it to the frontend and backend teams, and built the frontend.",
         why: "Every platform in the company's system signs in through it.",
         result: "Delivered in one sprint.",
       },
